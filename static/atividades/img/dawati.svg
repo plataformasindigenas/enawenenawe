@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" width="1200" height="900"><defs>
+<filter id="paper"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="3" seed="5"/><feColorMatrix values="0 0 0 0 .55  0 0 0 0 .45  0 0 0 0 .35  0 0 0 .06 0"/><feComposite in2="SourceGraphic" operator="in"/></filter>
+<filter id="wc" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="9" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="5"/><feGaussianBlur stdDeviation=".5"/></filter>
+<filter id="soft"><feGaussianBlur stdDeviation="14"/></filter>
+<radialGradient id="bg" cx="50%" cy="45%" r="70%"><stop offset="0" stop-color="#fdf9f1"/><stop offset="1" stop-color="#f5ead8"/></radialGradient>
+<linearGradient id="madeira" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c8935a"/><stop offset=".5" stop-color="#a8743f"/><stop offset="1" stop-color="#7a4f2a"/></linearGradient>
+<linearGradient id="madeiraH" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7a4f2a"/><stop offset=".4" stop-color="#b9824a"/><stop offset="1" stop-color="#8a5a30"/></linearGradient>
+<linearGradient id="taquara" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#efd9a0"/><stop offset=".5" stop-color="#d9b56e"/><stop offset="1" stop-color="#b48d4a"/></linearGradient>
+<radialGradient id="cuia" cx="40%" cy="30%" r="80%"><stop offset="0" stop-color="#b98a52"/><stop offset=".6" stop-color="#8a5c2e"/><stop offset="1" stop-color="#5c3a1c"/></radialGradient>
+<radialGradient id="pedra" cx="38%" cy="32%" r="75%"><stop offset="0" stop-color="#b9b3a8"/><stop offset=".6" stop-color="#8d877c"/><stop offset="1" stop-color="#5f5a52"/></radialGradient>
+<linearGradient id="ferro" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e2e5e8"/><stop offset=".5" stop-color="#a7adb4"/><stop offset="1" stop-color="#6d737b"/></linearGradient>
+<radialGradient id="sol" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ffe9a0"/><stop offset=".7" stop-color="#f4c048"/><stop offset="1" stop-color="#e09a2a"/></radialGradient>
+<radialGradient id="lua" cx="45%" cy="40%" r="60%"><stop offset="0" stop-color="#fffbe8"/><stop offset="1" stop-color="#e4dcb8"/></radialGradient>
+<radialGradient id="noite" cx="50%" cy="45%" r="75%"><stop offset="0" stop-color="#3c4a6e"/><stop offset="1" stop-color="#1f2740"/></radialGradient>
+<linearGradient id="folha" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8fbf5a"/><stop offset="1" stop-color="#3f7a32"/></linearGradient>
+<linearGradient id="agua" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9cc9e0"/><stop offset="1" stop-color="#4f8db3"/></linearGradient>
+</defs><rect width="1200" height="900" fill="url(#bg)"/><rect width="1200" height="900" filter="url(#paper)" fill="#fff"/><ellipse cx="600" cy="700" rx="380" ry="26" fill="#8a6a4a" opacity=".16" filter="url(#soft)"/><g filter="url(#wc)" stroke="#5a4030" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><g transform="rotate(-30 600 470)"><rect x="250" y="440" width="700" height="46" rx="20" fill="url(#madeira)"/><path d="M280 452 Q600 444 930 452" fill="none" stroke="#dcae74" stroke-width="6" opacity=".7"/><path d="M840 380 L960 380 Q1010 330 1040 300 Q1080 470 1040 640 Q1010 610 960 560 L840 560 Z" fill="url(#ferro)"/><path d="M1040 300 Q1080 470 1040 640" fill="none" stroke="#f4f6f8" stroke-width="6"/></g></g></svg>
