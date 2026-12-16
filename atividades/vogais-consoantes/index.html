@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vogais e consoantes · Atividades · Enawenê-Nawê</title>
+<meta name="description" content="Atividades para crianças com o alfabeto Enawenê-Nawê: vogais e consoantes com objetos e animais.">
+<link rel="stylesheet" href="atividades.css">
+<link rel="stylesheet" href="../comum/professor.css?v=1">
+<script src="../comum/instrucoes.js?v=1"></script>
+<script src="../comum/professor.js?v=1"></script>
+</head>
+<body>
+<header class="topo">
+  <a class="volta" href="../7-8-anos/" aria-label="Crianças de 7 a 8 anos">← <span class="so-professor">Crianças de 7 a 8 anos</span></a>
+  <h1 data-i18n="vogais.capa.titulo">Vogais e consoantes</h1>
+  <p class="so-professor">Vogais e consoantes do alfabeto Enawenê-Nawê com objetos, natureza e animais · Plataforma Enawenê-Nawê</p>
+  <div class="faixa"></div>
+</header>
+<main>
+  <h2><span lang="unk">a d e h i k l m n ñ o r s t w x y</span></h2>
+  <p data-i18n="vogais.capa.alfabeto">17 letras. As <b style="color:var(--urucum)">vogais</b> estão em vermelho e as <b>consoantes</b> em preto. As vogais nasais (ã, ẽ, ĩ, õ) ficam junto da vogal simples.</p>
+  <div class="alfabeto" id="alfabeto"></div>
+
+  <div class="cartoes">
+    <a class="cartao" href="so-vogais.html">
+      <h2 data-i18n="vogais.titulo.vogais">Só as vogais</h2>
+      <p data-i18n="vogais.capa.vogais">Cada palavra aparece só com as vogais. Olhe a imagem e descubra qual é a palavra.</p>
+      <div class="exemplo" id="ex-v"></div>
+    </a>
+    <a class="cartao" href="so-consoantes.html">
+      <h2 data-i18n="vogais.titulo.consoantes">Só as consoantes</h2>
+      <p data-i18n="vogais.capa.consoantes">Agora as palavras aparecem só com as consoantes. Qual delas combina com a imagem?</p>
+      <div class="exemplo" id="ex-c"></div>
+    </a>
+  </div>
+
+  <p class="nota so-professor" style="margin-top:28px">Cada atividade tem dois temas (<b>Objetos e natureza</b> e <b>Animais</b>) e imprime uma ficha A4 com gabarito.
+  As palavras vêm do Dicionário e da Fauna da Plataforma Enawenê-Nawê; os animais são só os que têm o mesmo nome nas duas fontes.
+  As grafias ainda serão conferidas por professoras e professores Enawenê-Nawê. Os desenhos são provisórios, as aquarelas de animais e plantas vêm das Atividades da Plataforma Boe Eno Moto, e as fotos da Fauna aguardam crédito.</p>
+</main>
+<footer class="rodape so-professor"><a href="../7-8-anos/">← Crianças de 7 a 8 anos</a> · Plataforma Enawenê-Nawê · uso educativo, distribuição gratuita.</footer>
+<script src="dados.js"></script>
+<script>
+  const azul = (w, f) => [...w].map(l => {
+    const v = VOGAIS.includes(l);
+    return f(v) ? `<span class="letra ${v ? "v" : "c"}">${l}</span>` : `<span class="letra oculta">_</span>`;
+  }).join("");
+  document.getElementById("alfabeto").innerHTML = ALFABETO.map(l =>
+    `<span class="letra ${VOGAIS.includes(l) ? "v" : "c"}" style="font-size:24px">${l}</span>`).join("");
+  document.getElementById("ex-v").innerHTML = azul("kame", v => v);
+  document.getElementById("ex-c").innerHTML = azul("kame", v => !v);
+</script>
+</body>
+</html>

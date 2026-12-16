@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Caderno de palavras · Atividades · Enawenê-Nawê</title>
+<meta name="description" content="Cerca de 100 palavras em Enawenê-Nawê por tema, do Dicionário da plataforma, para consultar ou imprimir.">
+<link rel="icon" href="../../../images/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../vogais-consoantes/atividades.css">
+<link rel="stylesheet" href="../../caderno/caderno.css?v=1">
+<link rel="stylesheet" href="../../comum/professor.css?v=1">
+<script src="../../comum/instrucoes.js?v=1"></script>
+<script src="../../comum/professor.js?v=1"></script>
+<style>
+  .busca { font: inherit; width: 100%; max-width: 420px; padding: 10px 14px; border-radius: 999px; border: 2px solid #E2D7BC; background: #fff; }
+  .grupos { columns: 2 320px; column-gap: 24px; }
+  .grupo { break-inside: avoid; background: var(--papel); border-radius: var(--raio); padding: 14px 18px; margin: 0 0 18px; box-shadow: 0 2px 0 rgba(0,0,0,.08); }
+  .grupo h2 { margin: 0 0 6px; color: var(--urucum); font-size: 22px; }
+  .grupo .nota-g { font-size: 14px; color: var(--cinza); margin: 0 0 6px; }
+  .grupo dl { display: grid; grid-template-columns: auto 1fr; gap: 3px 14px; margin: 0; }
+  .grupo dt { font: 800 19px Georgia, serif; } .grupo dd { margin: 0; color: var(--cinza); }
+  @media print {
+    .ficha .gl { columns: 3; column-gap: 7mm; font-size: 10.5pt; }
+    .ficha .gl section { break-inside: avoid; margin-bottom: 4mm; }
+    .ficha .gl h2 { font-size: 12pt; color: var(--urucum); margin: 0 0 1mm; border-bottom: 1.5px solid var(--pena); }
+    .ficha .gl p { margin: 0; line-height: 1.35; } .ficha .gl b { font-family: "Courier New", monospace; }
+    .ficha .gl .ng { font-size: 8.5pt; color: #555; }
+  }
+  .grupo dl { grid-template-columns: max-content 1fr; }
+  .grupo .figs { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 8px; }
+  .grupo .figs figure { margin: 0; text-align: center; font: 800 15px Georgia, serif; }
+  .grupo .figs img { width: 74px; height: 56px; object-fit: contain; background: #fff; border-radius: 8px; border: 1px solid #E4DDCB; display: block; }
+</style>
+</head>
+<body>
+<header class="topo">
+  <a class="volta" href="../" aria-label="Crianças de 7 a 8 anos">← <span class="so-professor">Crianças de 7 a 8 anos</span></a>
+  <p class="olho so-professor">CONSULTAR · IMPRIMIR</p>
+  <h1 data-i18n="palavras.titulo">Caderno de palavras</h1>
+  <p class="so-professor">Palavras em Enawenê-Nawê por tema, para consultar durante as atividades ou imprimir e colar no caderno.
+  O português aparece só no modo professor (e na folha impressa só quando o modo professor está ligado).</p>
+  <div class="faixa"></div>
+</header>
+<main>
+  <div class="barra">
+    <input class="busca" id="busca" type="search" placeholder="🔍" aria-label="Procurar palavra">
+    <div class="acoes"><button class="btn principal" id="imprimir" type="button" aria-label="Imprimir (A4)" title="Imprimir (A4)">🖨</button></div>
+  </div>
+  <div class="grupos" id="grupos"></div>
+  <p class="nota so-professor">Cada palavra foi conferida no Dicionário desta plataforma por scripts/atividades/gerar_dados.py.
+  As grafias ainda serão conferidas por professoras e professores Enawenê-Nawê.</p>
+</main>
+<footer class="rodape so-professor">Plataforma Enawenê-Nawê · uso educativo, distribuição gratuita.</footer>
+<script src="../../caderno/caderno-dados.js?v=1"></script>
+<script src="../../caderno/caderno.js?v=1"></script>
+<script>
+(function () {
+  const C = CADERNO, G = CADERNO_GLOSSARIO, esc = C.esc;
+  // desenhos da plataforma para as palavras que têm desenho (a criança reconhece o tema pela figura)
+  const FIG = {}; CADERNO_DESENHOS.forEach(x => { FIG[x.palavra] = x; });
+  const NOMES = { 'Animais': 'caderno.grupo.animais', 'Natureza': 'caderno.grupo.natureza', 'Plantas': 'caderno.grupo.plantas',
+    'Coisas': 'caderno.grupo.coisas', 'Pessoas': 'caderno.grupo.pessoas', 'Fazer': 'caderno.grupo.fazer', 'Quando': 'caderno.grupo.quando',
+    'Cores': 'caderno.grupo.cores', 'Corpo': 'caderno.grupo.corpo', 'Para dizer': 'caderno.grupo.para-dizer' };
+  const prof = () => document.body.classList.contains('professor');
+  const tira = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+  function mostra(q) {
+    q = tira(q || '');
+    C.$('#grupos').innerHTML = G.map(g => {
+      const ps = g.palavras.filter(p => !q || tira(p.palavra + (prof() ? ' ' + p.pt : '')).includes(q));
+      if (!ps.length) return '';
+      const figs = ps.filter(p => FIG[p.palavra]);
+      return `<section class="grupo"><h2>${C.t(NOMES[g.grupo], g.grupo)}</h2>` +
+        (figs.length ? `<div class="figs">${figs.map(p => `<figure><img src="${C.img(FIG[p.palavra].cor)}" alt=""><figcaption lang="unk">${esc(p.palavra)}</figcaption></figure>`).join('')}</div>` : '') +
+        `<dl>${ps.map(p => `<dt lang="unk">${esc(p.palavra)}</dt><dd class="so-professor">${esc(p.pt)}</dd>`).join('')}</dl></section>`;
+    }).join('') || '<p>✕</p>';
+  }
+  C.$('#busca').addEventListener('input', e => mostra(e.target.value));
+  C.$('#imprimir').onclick = () => C.imprimir([C.folha(C.t('palavras.titulo', 'Caderno de palavras'), '',
+    `<div class="gl">${G.map(g => `<section><h2>${C.t(NOMES[g.grupo], g.grupo)}</h2>${g.palavras.map(p => `<p><b>${esc(p.palavra)}</b>${prof() ? ` = ${esc(p.pt)}` : ''}</p>`).join('')}</section>`).join('')}</div>`)]);
+  mostra('');
+})();
+</script>
+</body>
+</html>

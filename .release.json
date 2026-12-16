@@ -1,0 +1,17 @@
+{
+  "project": "enawenenawe",
+  "terradoc_version": "0.24.0",
+  "source_commit": "230ba2b132f499aa6b6406096aede8c05311b086",
+  "source_ref": "master",
+  "files": 1912,
+  "bytes": 32325450,
+  "modules": {
+    "dictionary": 461,
+    "fauna": 115,
+    "ethnobotany": 38,
+    "encyclopedia": 25,
+    "bibliography": 33,
+    "corpus": 7
+  },
+  "owned_by_terradoc": true
+}

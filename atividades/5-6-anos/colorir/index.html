@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pinte e escreva · Atividades · Enawenê-Nawê</title>
+<meta name="description" content="Desenhos da Plataforma Enawenê-Nawê para pintar tocando na tela ou no papel e completar o nome em Enawenê-Nawê.">
+<link rel="icon" href="../../../images/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../vogais-consoantes/atividades.css">
+<link rel="stylesheet" href="../../caderno/caderno.css?v=1">
+<style>
+  .miniaturas { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 8px; margin: 0 0 16px; }
+  .miniaturas button { background: #fff; border: 3px solid #E4DDCB; border-radius: 12px; padding: 4px; cursor: pointer; aspect-ratio: 1; }
+  .miniaturas button[aria-pressed="true"] { border-color: var(--urucum); }
+  .miniaturas img { width: 100%; height: 100%; object-fit: contain; }
+  .pintar { display: grid; grid-template-columns: 1.4fr 1fr; gap: 20px; align-items: start; }
+  #tela { width: 100%; height: auto; background: #fff; border-radius: 12px; border: 2px solid #E4DDCB; cursor: crosshair; display: block; }
+  @media (max-width: 720px) { .pintar { grid-template-columns: 1fr; } }
+  @media print {
+    .ficha .pinta img { width: 100%; height: 100mm; object-fit: contain; display: block; margin: 2mm 0 4mm; }
+    .ficha .pinta { break-inside: avoid; margin-bottom: 4mm; }
+    .ficha .pinta .lacunas { font-size: 26pt; }
+  }
+</style>
+<link rel="stylesheet" href="../../comum/professor.css?v=1">
+<script src="../../comum/instrucoes.js?v=1"></script>
+<script src="../../comum/professor.js?v=1"></script>
+</head>
+<body>
+<header class="topo">
+  <a class="volta" href="../" aria-label="Crianças de 5 e 6 anos">← <span class="so-professor">Crianças de 5 e 6 anos</span></a>
+  <p class="olho so-professor">PINTAR · ESCREVER</p>
+  <h1 data-i18n="colorir.titulo">Pinte e escreva</h1>
+  <p data-i18n="colorir.instrucao">Escolha um desenho, escolha uma cor e toque no desenho para pintar. Depois complete o nome em Enawenê-Nawê.</p>
+  <div class="faixa"></div>
+</header>
+<main>
+  <div class="miniaturas" id="mini"></div>
+  <section class="cartao-ativ">
+    <div class="pintar">
+      <div><canvas id="tela"></canvas></div>
+      <div>
+        <div class="paleta" id="paleta"></div>
+        <p><button class="btn" id="limpa" type="button" aria-label="Apagar a pintura">✕</button></p>
+        <p class="olho" style="margin-top:14px" data-i18n="colorir.complete">Complete o nome em Enawenê-Nawê.</p>
+        <div class="letras-palavra" id="nome"></div>
+        <p class="retorno" id="ret"></p>
+        <p class="pt so-professor" id="dica"></p>
+        <div class="acoes" style="margin-top:14px">
+          <button class="btn" id="imp1" type="button" aria-label="Imprimir este desenho" title="Imprimir este desenho">🖨 1</button>
+          <button class="btn principal" id="impTudo" type="button" aria-label="Imprimir todos (2 por folha)" title="Imprimir todos (2 por folha)">🖨 ★</button>
+        </div>
+      </div>
+    </div>
+  </section>
+  <p class="nota so-professor">Os desenhos de contorno foram feitos (scripts/atividades/gerar_contornos.py) a partir dos desenhos provisórios desta plataforma e das aquarelas genéricas de animais e plantas da Plataforma Boe Eno Moto. Mesmo formato da atividade da Plataforma Boe Eno Moto.</p>
+</main>
+<footer class="rodape so-professor">Plataforma Enawenê-Nawê · uso educativo, distribuição gratuita.</footer>
+<script src="../../caderno/caderno-dados.js?v=1"></script>
+<script src="../../caderno/caderno.js?v=1"></script>
+<script>
+(function () {
+  const C = CADERNO, D = CADERNO_DESENHOS, esc = C.esc;
+  let atual = 0, pint = null;
+  C.$('#mini').innerHTML = D.map((x, i) => `<button type="button" data-i="${i}" aria-label="desenho ${i + 1}"><img src="${C.img(x.contorno)}" alt="" loading="lazy"></button>`).join('');
+  C.$('#mini').addEventListener('click', e => { const b = e.target.closest('button'); if (b) mostra(+b.dataset.i); });
+  let cor = C.CORES[1];
+  C.paleta(C.$('#paleta'), c => { cor = c; if (pint) pint.cor = c; });
+  C.$('#limpa').onclick = () => pint && pint.limpa();
+  function mostra(i) {
+    atual = i; const x = D[i];
+    C.$$('#mini button').forEach(b => b.setAttribute('aria-pressed', +b.dataset.i === i));
+    const velho = C.$('#tela'), novo = velho.cloneNode(false); velho.replaceWith(novo);
+    pint = C.pintura(novo, C.img(x.contorno)); pint.cor = cor;
+    C.$('#nome').setAttribute('lang', 'unk'); C.$('#nome').innerHTML = [...x.palavra].map((l, k) => k === 0 ? `<span>${l}</span>` : `<input class="letra-falta" maxlength="1" data-resp="${l}" aria-label="letra ${k + 1}" autocomplete="off" autocapitalize="off">`).join('');
+    C.$('#dica').textContent = `👩‍🏫 ${x.palavra} = ${x.pt} · ${[...x.palavra].length}`;
+    C.$('#ret').textContent = '';
+  }
+  C.$('#nome').addEventListener('input', e => {
+    const t = C.$$('#nome input'), k = t.indexOf(e.target); if (e.target.value && t[k + 1]) t[k + 1].focus();
+    const ok = t.every(i => C.normal(i.value) === i.dataset.resp);
+    t.forEach(i => i.classList.toggle('certo', C.normal(i.value) === i.dataset.resp));
+    C.$('#ret').textContent = ok ? `★ ${D[atual].palavra}` : ''; C.$('#ret').classList.toggle('bom', ok);
+  });
+  const bloco = x => `<div class="pinta"><img src="${C.img(x.contorno)}" alt=""><p class="lacunas" style="margin:0">${x.palavra[0]} ${'_ '.repeat(x.palavra.length - 1)}</p></div>`;
+  const instr = C.t('colorir.folha', 'Pinte o desenho e complete o nome em Enawenê-Nawê. A primeira letra já está escrita.');
+  C.$('#imp1').onclick = () => C.imprimir([C.folha(C.t('colorir.titulo', 'Pinte e escreva'), instr, bloco(D[atual]))]);
+  C.$('#impTudo').onclick = () => { const f = []; for (let i = 0; i < D.length; i += 2) f.push(C.folha(C.t('colorir.titulo', 'Pinte e escreva'), instr, D.slice(i, i + 2).map(bloco).join(''))); C.imprimir(f); };
+  mostra(0);
+})();
+</script>
+</body>
+</html>
