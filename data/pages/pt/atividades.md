@@ -9,7 +9,7 @@ As crianças Enawenê-Nawê aprendem primeiro a língua Enawenê-Nawê e só apr
 **não mostram português para as crianças**: as pistas são figuras, cores e números, e os botões usam símbolos (→ ✓ ↺ ★).
 O botão **👩‍🏫 Professor**, no canto de cada página, mostra o português para a professora ou o professor. As instruções em
 português aparecem marcadas com 👩‍🏫, para serem lidas e explicadas na língua, até que as professoras e os professores Enawenê-Nawê
-escrevam a tradução (arquivo `data/atividades-instrucoes.tsv`); com a tradução, a criança passa a ler a instrução em Enawenê-Nawê.
+escrevam a tradução mais tarde; com a tradução, a criança passa a ler a instrução em Enawenê-Nawê.
 
 ## Crianças de 7 a 8 anos
 
