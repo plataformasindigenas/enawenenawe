@@ -41,6 +41,11 @@ window.ALFABETO = {
    "inicio": null,
    "palavras": [
     {
+     "palavra": "eyakali",
+     "pt": "jacaré",
+     "imagem": "../../../atividades/img/eyakali.jpg"
+    },
+    {
      "palavra": "eyowero",
      "pt": "nuvem",
      "imagem": "../../../atividades/img/eyowero.svg"
@@ -79,15 +84,14 @@ window.ALFABETO = {
    "inicio": null,
    "palavras": [
     {
+     "palavra": "kaxolo",
+     "pt": "cachorro",
+     "imagem": "../../../atividades/img/kaxolo.jpg"
+    },
+    {
      "palavra": "kame",
      "pt": "sol",
      "imagem": "../../../atividades/img/kame.svg"
-    },
-    {
-     "palavra": "kayali",
-     "pt": "pacu",
-     "imagem": "../../../images/fauna_115_kayali.jpg",
-     "fauna_id": 115
     }
    ]
   },
@@ -184,6 +188,11 @@ window.ALFABETO = {
    "audio": "",
    "inicio": null,
    "palavras": [
+    {
+     "palavra": "tolikase",
+     "pt": "tucano",
+     "imagem": "../../../atividades/img/tolikase.jpg"
+    },
     {
      "palavra": "tahoto",
      "pt": "queixada",

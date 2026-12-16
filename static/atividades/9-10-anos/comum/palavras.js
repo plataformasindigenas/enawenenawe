@@ -300,6 +300,31 @@ window.FIGURAS = [
   "img": "../../img/eyowero.svg"
  },
  {
+  "p": "tolikase",
+  "pt": "tucano",
+  "img": "../../img/tolikase.jpg"
+ },
+ {
+  "p": "kaxolo",
+  "pt": "cachorro",
+  "img": "../../img/kaxolo.jpg"
+ },
+ {
+  "p": "eyakali",
+  "pt": "jacaré",
+  "img": "../../img/eyakali.jpg"
+ },
+ {
+  "p": "kolito",
+  "pt": "milho",
+  "img": "../../img/kolito.jpg"
+ },
+ {
+  "p": "atahona",
+  "pt": "folha",
+  "img": "../../img/atahona.jpg"
+ },
+ {
   "p": "akioli",
   "pt": "jabuti",
   "img": "../../../images/fauna_095_akioli.jpg"

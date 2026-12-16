@@ -20,7 +20,7 @@ No site: <https://enawenenawe.terradoc.org/atividades/vogais-consoantes/>.
 
 - `dados.js` — vocabulário (gerado por `scripts/atividades/gerar_dados.py`: edite o script).
 - `jogo.js` — o jogo e a ficha impressa; `atividades.css` — cores do `CULTURA.md` (fibra de buriti, urucum, urucum amarelo).
-- Desenhos: `../img/*.svg`, feitos por `scripts/atividades/desenhar.py`; fotos: as da Fauna do site (`static/images/`).
+- Desenhos: `../img/*.svg`, feitos por `scripts/atividades/desenhar.py`; aquarelas genéricas (`../img/*.jpg`: tucano, cachorro, jacaré, tamanduá, milho, folha) das Atividades da Plataforma Boe Eno Moto; fotos: as da Fauna do site (`static/images/`).
 - Áudios: as gravações do site (`static/audio/`), só quando o nome do arquivo corresponde a uma única palavra do Dicionário.
 
 ## Cuidados

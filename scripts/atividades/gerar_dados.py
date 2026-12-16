@@ -70,8 +70,20 @@ DESENHOS = [
     ("kame", "sol"), ("kayi", "lua"), ("dolise", "estrela"), ("takwana", "chuva"), ("atakate", "árvore"),
     ("atahiwe", "flor"), ("eyowero", "nuvem"), ("one", "água, rio"), ("atahona", "folha"),
 ]
-for p, _ in DESENHOS:
+# Aquarelas genéricas (animais e plantas, sem nada próprio de um povo) das Atividades da Plataforma
+# Boe Eno Moto, usadas com autorização da coordenação, com o nome do Dicionário Enawenê-Nawê.
+AQUARELAS = [("tolikase", "tucano"), ("kaxolo", "cachorro"), ("eyakali", "jacaré"), ("atikioli", "tamanduá-bandeira"),
+             ("kolito", "milho"), ("atahona", "folha")]
+for p, _ in DESENHOS + AQUARELAS:
     dic(p)
+NOMES_FIG = dict(DESENHOS + AQUARELAS)
+
+
+def arquivo(p):
+    for ext in ("jpg", "svg"):
+        if (ATIV / "img" / f"{p}.{ext}").exists():
+            return f"{p}.{ext}"
+    raise SystemExit(f"sem desenho: {p}")
 
 # Animais com foto na Fauna e o mesmo nome no Dicionário (id da Fauna, palavra, português)
 ANIMAIS = [
@@ -94,7 +106,7 @@ def animal(fid, p, pt, pref):
 
 
 def desenho(p, pref):
-    return {"palavra": p, "pt": dict(DESENHOS)[p], "img": f"{pref}atividades/img/{p}.svg"}
+    return {"palavra": p, "pt": NOMES_FIG[p], "img": f"{pref}atividades/img/{arquivo(p)}"}
 
 
 def escreve(rel, cabecalho, corpo):
@@ -113,7 +125,8 @@ temas = {
     "objetos": {"titulo": "Objetos e natureza", "itens": [
         {**desenho(p, "../../"), "audio": audio(p, "../../")} for p, _ in DESENHOS]},
     "animais": {"titulo": "Animais", "itens": [
-        {**animal(fid, p, pt, "../../"), "audio": audio(p, "../../")} for fid, p, pt in ANIMAIS]},
+        {**animal(fid, p, pt, "../../"), "audio": audio(p, "../../")} for fid, p, pt in ANIMAIS] + [
+        {**desenho(p, "../../"), "audio": audio(p, "../../")} for p in ("tolikase", "kaxolo", "eyakali")]},
 }
 escreve("vogais-consoantes/dados.js",
         "/* Atividades Enawenê-Nawê — vocabulário de \"Só as vogais\" e \"Só as consoantes\".\n"
@@ -129,12 +142,12 @@ escreve("vogais-consoantes/dados.js",
 # ---------- alfabeto (vídeo) ----------
 ALFA = {
     "a": [("animal", 95, "akioli", "jabuti")], "d": [("desenho", "dolise"), ("desenho", "dawati")],
-    "e": [("desenho", "eyowero")], "h": [("animal", 109, "halila", "tucunaré")],
-    "i": [("animal3", 3, "ixine", "onça")], "k": [("desenho", "kame"), ("animal", 115, "kayali", "pacu")],
+    "e": [("desenho", "eyakali"), ("desenho", "eyowero")], "h": [("animal", 109, "halila", "tucunaré")],
+    "i": [("animal3", 3, "ixine", "onça")], "k": [("desenho", "kaxolo"), ("desenho", "kame")],
     "l": [("desenho", "lolate")], "m": [("animal", 92, "menese", "sucuri")], "n": [("desenho", "netaiti")],
     "ñ": [("fauna", 72, "maña", "jaó")], "o": [("animal", 31, "olotawa", "papagaio")],
     "r": [("animal", 87, "torilori", "abelha")], "s": [("desenho", "saili")],
-    "t": [("animal", 1, "tahoto", "queixada")], "w": [("animal", 103, "wayokwata", "joaninha")],
+    "t": [("desenho", "tolikase"), ("animal", 1, "tahoto", "queixada")], "w": [("animal", 103, "wayokwata", "joaninha")],
     "x": [("desenho", "xixa"), ("animal", 106, "xihiya", "jacamim")], "y": [("animal", 107, "yahõ", "jaú")],
 }
 letras = []
@@ -162,10 +175,10 @@ escreve("7-8-anos/alfabeto/alfabeto-dados.js",
             "cancao": "", "letras": letras}) + ";")
 
 # ---------- ligue (desenhos e fotos) ----------
-LIGUE = ["kame", "kayi", "dolise", "takwana", "atakate", "atahiwe", "okoli", "lolate", "xixa", "dawati", "saili", "one"]
-lig = [{"palavra": p, "pt": dict(DESENHOS)[p], "img": f"../atividades/img/{p}.svg"} for p in LIGUE]
-lig += [{"palavra": p, "pt": pt, "img": f"../images/{fauna(fid, p)[1]}"} for fid, p, pt in
-        [(95, "akioli", "jabuti"), (31, "olotawa", "papagaio"), (92, "menese", "sucuri"), (115, "kayali", "pacu")]]
+LIGUE = ["kame", "kayi", "dolise", "takwana", "atakate", "atahona", "okoli", "lolate", "xixa", "saili",
+         "tolikase", "kaxolo", "eyakali", "atikioli", "kolito"]
+lig = [{"palavra": p, "pt": NOMES_FIG[p], "img": f"../atividades/img/{arquivo(p)}"} for p in LIGUE]
+lig += [{"palavra": p, "pt": pt, "img": f"../images/{fauna(fid, p)[1]}"} for fid, p, pt in [(31, "olotawa", "papagaio")]]
 escreve("7-8-anos/imagens/imagens-dados.js",
         "// Desenhos e fotos com o nome Enawenê-Nawê (Dicionário e Fauna). Caminhos a partir da pasta 7-8-anos/.",
         "window.DESENHOS = " + js([{**x, "img": "../" + x["img"]} for x in lig]) + ";")
@@ -414,11 +427,12 @@ BANCO = {
 for ws in BANCO.values():
     for w, _ in ws:
         dic(w)
-FIG_DES = ["kame", "kayi", "dolise", "takwana", "atakate", "atahiwe", "okoli", "lolate", "xixa", "dawati", "mahesiti", "saili", "one", "eyowero"]
+FIG_DES = ["kame", "kayi", "dolise", "takwana", "atakate", "atahiwe", "okoli", "lolate", "xixa", "dawati", "mahesiti", "saili", "one", "eyowero",
+           "tolikase", "kaxolo", "eyakali", "kolito", "atahona"]
 FIG_ANI = ["akioli", "alitine", "tahoto", "atikioli", "olotawa", "menese", "xaweyali", "wotohõ", "xihiya", "halila", "kayali",
            "torilori", "wayokwata", "hoserese"]
 ani = {p: (fid, pt) for fid, p, pt in ANIMAIS}
-figs = [{"p": p, "pt": dict(DESENHOS)[p], "img": f"../../img/{p}.svg"} for p in FIG_DES]
+figs = [{"p": p, "pt": NOMES_FIG[p], "img": f"../../img/{arquivo(p)}"} for p in FIG_DES]
 figs += [{"p": p, "pt": ani[p][1], "img": f"../../../images/{fauna(ani[p][0], p)[1]}"} for p in FIG_ANI]
 LUGARES = [("kaira", "na floresta"), ("one", "no rio"), ("hetalati", "na roça"), ("hotakiti", "na aldeia"), ("hakolo", "em casa"), ("toli", "na cachoeira")]
 for w, _ in LUGARES:
