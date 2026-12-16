@@ -8,43 +8,73 @@ window.CACA = {
    "words": [
     [
      "KAME",
-     "Sol"
+     "Sol",
+     {
+      "img": "../../../atividades/img/kame.svg"
+     }
     ],
     [
      "KAYI",
-     "Lua"
+     "Lua",
+     {
+      "img": "../../../atividades/img/kayi.svg"
+     }
     ],
     [
      "DOLISE",
-     "Estrela"
+     "Estrela",
+     {
+      "img": "../../../atividades/img/dolise.svg"
+     }
     ],
     [
      "TAKWANA",
-     "Chuva"
+     "Chuva",
+     {
+      "img": "../../../atividades/img/takwana.svg"
+     }
     ],
     [
      "ONE",
-     "Água, rio"
+     "Água, rio",
+     {
+      "img": "../../../atividades/img/one.svg"
+     }
     ],
     [
      "SAILI",
-     "Pedra"
+     "Pedra",
+     {
+      "img": "../../../atividades/img/saili.svg"
+     }
     ],
     [
-     "KALO",
-     "Arara"
+     "TOLIKASE",
+     "Tucano",
+     {
+      "img": "../../../atividades/img/tolikase.jpg"
+     }
     ],
     [
      "IXINE",
-     "Onça"
+     "Onça",
+     {
+      "img": "../../../images/fauna_003_eixine_dotalinase.jpg"
+     }
     ],
     [
-     "KOHASE",
-     "Peixe"
+     "EYAKALI",
+     "Jacaré",
+     {
+      "img": "../../../atividades/img/eyakali.jpg"
+     }
     ],
     [
      "KAXOLO",
-     "Cachorro"
+     "Cachorro",
+     {
+      "img": "../../../atividades/img/kaxolo.jpg"
+     }
     ]
    ]
   },
@@ -53,39 +83,75 @@ window.CACA = {
    "words": [
     [
      "EDOSE",
-     "Olho"
+     "Olho",
+     {
+      "num": 3,
+      "img": "../../../atividades/img/corpo.svg"
+     }
     ],
     [
      "KANASE",
-     "Boca"
+     "Boca",
+     {
+      "num": 5,
+      "img": "../../../atividades/img/corpo.svg"
+     }
     ],
     [
      "KAILITI",
-     "Nariz"
+     "Nariz",
+     {
+      "num": 4,
+      "img": "../../../atividades/img/corpo.svg"
+     }
     ],
     [
      "EKANO",
-     "Braço"
+     "Braço",
+     {
+      "num": 7,
+      "img": "../../../atividades/img/corpo.svg"
+     }
     ],
     [
      "KEXETI",
-     "Pé"
+     "Pé",
+     {
+      "num": 10,
+      "img": "../../../atividades/img/corpo.svg"
+     }
     ],
     [
      "TALITI",
-     "Testa"
+     "Testa",
+     {
+      "num": 2,
+      "img": "../../../atividades/img/corpo.svg"
+     }
     ],
     [
      "YONASE",
-     "Barriga"
+     "Barriga",
+     {
+      "num": 9,
+      "img": "../../../atividades/img/corpo.svg"
+     }
     ],
     [
      "HEÑOTI",
-     "Pescoço"
+     "Pescoço",
+     {
+      "num": 6,
+      "img": "../../../atividades/img/corpo.svg"
+     }
     ],
     [
      "SEWALITI",
-     "Cabelo"
+     "Cabelo",
+     {
+      "num": 1,
+      "img": "../../../atividades/img/corpo.svg"
+     }
     ]
    ]
   },
@@ -94,27 +160,45 @@ window.CACA = {
    "words": [
     [
      "ALAKAXI",
-     "Vermelho"
+     "Vermelho",
+     {
+      "cor": "#B71C1C"
+     }
     ],
     [
      "OXEKIA",
-     "Amarelo"
+     "Amarelo",
+     {
+      "cor": "#F6C445"
+     }
     ],
     [
      "HUIRATERO",
-     "Azul"
+     "Azul",
+     {
+      "cor": "#2A7AB9"
+     }
     ],
     [
      "HORATERO",
-     "Verde"
+     "Verde",
+     {
+      "cor": "#1B5E20"
+     }
     ],
     [
      "KEYA",
-     "Preto"
+     "Preto",
+     {
+      "cor": "#1F1F20"
+     }
     ],
     [
      "EYOMA",
-     "Branco"
+     "Branco",
+     {
+      "cor": "#F6F6F6"
+     }
     ]
    ]
   }

@@ -117,7 +117,7 @@ const TEMAS = {
    {
     "palavra": "atahona",
     "pt": "folha",
-    "img": "../../atividades/img/atahona.svg",
+    "img": "../../atividades/img/atahona.jpg",
     "audio": null
    }
   ]
@@ -256,6 +256,24 @@ const TEMAS = {
     "pt": "coruja-buraqueira",
     "img": "../../images/fauna_110_hoserese.jpg",
     "fauna_id": 110,
+    "audio": null
+   },
+   {
+    "palavra": "tolikase",
+    "pt": "tucano",
+    "img": "../../atividades/img/tolikase.jpg",
+    "audio": null
+   },
+   {
+    "palavra": "kaxolo",
+    "pt": "cachorro",
+    "img": "../../atividades/img/kaxolo.jpg",
+    "audio": "../../audio/cachorro.webm"
+   },
+   {
+    "palavra": "eyakali",
+    "pt": "jacaré",
+    "img": "../../atividades/img/eyakali.jpg",
     "audio": null
    }
   ]

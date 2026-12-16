@@ -174,12 +174,7 @@ D["atahiwe"] = svg(
     '<path d="M605 620 Q700 540 780 600 Q700 660 605 640 Z" fill="url(#folha)"/>'
     + petalas + '<circle cx="600" cy="360" r="60" fill="#f4c048"/>', sombra=(600, 785, 200, 22))
 
-# atahona — folha
-D["atahona"] = svg(
-    '<g transform="rotate(-20 600 450)"><path d="M250 450 Q600 150 950 450 Q600 750 250 450 Z" fill="url(#folha)"/>'
-    '<path d="M220 450 L950 450" stroke="#2f5e26" stroke-width="8"/>'
-    + "".join(f'<path d="M{350 + i * 110} 450 L{420 + i * 110} {330 + abs(i - 2.5) * 30}  M{350 + i * 110} 450 L{420 + i * 110} {570 - abs(i - 2.5) * 30}" stroke="#2f5e26" stroke-width="4" fill="none"/>' for i in range(5))
-    + '</g>', sombra=(600, 700, 360, 26))
+# atahona (folha): aquarela atividades/img/atahona.jpg, das Atividades da Plataforma Boe Eno Moto.
 
 # one — água, rio
 ondas = "".join(f'<path d="M150 {y} Q300 {y - 40} 450 {y} T750 {y} T1050 {y}" fill="none" stroke="#e8f3f8" stroke-width="10"/>' for y in (430, 530, 630, 730))

@@ -3,11 +3,11 @@ title: Activities
 description: Activities for children with the Enawenê-Nawê language and alphabet, organized in folders by age.
 nav: 2
 ---
-Games and exercises to learn, practise and share the **Enawenê-Nawê language**, organized in folders by age. They work on computers and phones. The activities are in Portuguese.
+Games and exercises to learn, practise and share the **Enawenê-Nawê language**, organized in folders by age. They work on computers and phones. Enawenê-Nawê children learn Portuguese only after age 15, so the activities show no Portuguese to children: clues are pictures, colours and numbers, and buttons use symbols. A **👩‍🏫 Professor** (teacher) button shows the Portuguese for teachers; instructions are ready to receive Enawenê-Nawê translations written by Enawenê-Nawê teachers.
 
 ## Children aged 7 to 8
 
-Ten activities with the **alphabet of the Enawenê-Nawê Dictionary** (a d e h i k l m n ñ o r s t w x y): an alphabet video with music, vowels and consonants, match picture and word, read and translate, parts of the body, a memory game, plants, colours, a crossword and a word search.
+Ten activities with the **alphabet of the Enawenê-Nawê Dictionary** (a d e h i k l m n ñ o r s t w x y): an alphabet video with music, vowels and consonants, match picture and word, read, copy and draw, parts of the body, a memory game, plants, colours, a crossword and a word search.
 
 [**Open the folder Children aged 7 to 8** →](../atividades/7-8-anos/index.html)
 

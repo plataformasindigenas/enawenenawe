@@ -27,9 +27,9 @@ window.DESENHOS = [
   "img": "../../atividades/img/atakate.svg"
  },
  {
-  "palavra": "atahiwe",
-  "pt": "flor",
-  "img": "../../atividades/img/atahiwe.svg"
+  "palavra": "atahona",
+  "pt": "folha",
+  "img": "../../atividades/img/atahona.jpg"
  },
  {
   "palavra": "okoli",
@@ -47,38 +47,38 @@ window.DESENHOS = [
   "img": "../../atividades/img/xixa.svg"
  },
  {
-  "palavra": "dawati",
-  "pt": "machado",
-  "img": "../../atividades/img/dawati.svg"
- },
- {
   "palavra": "saili",
   "pt": "pedra",
   "img": "../../atividades/img/saili.svg"
  },
  {
-  "palavra": "one",
-  "pt": "água, rio",
-  "img": "../../atividades/img/one.svg"
+  "palavra": "tolikase",
+  "pt": "tucano",
+  "img": "../../atividades/img/tolikase.jpg"
  },
  {
-  "palavra": "akioli",
-  "pt": "jabuti",
-  "img": "../../images/fauna_095_akioli.jpg"
+  "palavra": "kaxolo",
+  "pt": "cachorro",
+  "img": "../../atividades/img/kaxolo.jpg"
+ },
+ {
+  "palavra": "eyakali",
+  "pt": "jacaré",
+  "img": "../../atividades/img/eyakali.jpg"
+ },
+ {
+  "palavra": "atikioli",
+  "pt": "tamanduá-bandeira",
+  "img": "../../atividades/img/atikioli.jpg"
+ },
+ {
+  "palavra": "kolito",
+  "pt": "milho",
+  "img": "../../atividades/img/kolito.jpg"
  },
  {
   "palavra": "olotawa",
   "pt": "papagaio",
   "img": "../../images/fauna_031_olotawa.jpg"
- },
- {
-  "palavra": "menese",
-  "pt": "sucuri",
-  "img": "../../images/fauna_092_menese.jpg"
- },
- {
-  "palavra": "kayali",
-  "pt": "pacu",
-  "img": "../../images/fauna_115_kayali.jpg"
  }
 ];

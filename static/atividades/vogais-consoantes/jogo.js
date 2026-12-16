@@ -81,7 +81,7 @@
       <div class="palco">
         <figure class="figura"><img src="${item.img}" alt="Imagem para adivinhar"> ${credito}</figure>
         <div>
-          <p class="pergunta">Qual palavra é desta imagem? As palavras estão escritas <b>só com as ${MODO}</b>.</p>
+          <p class="pergunta">${MODO === "vogais" ? Professor.t("vogais.pergunta.vogais", "Qual palavra é desta imagem? As palavras estão escritas só com as vogais.") : Professor.t("vogais.pergunta.consoantes", "Qual palavra é desta imagem? As palavras estão escritas só com as consoantes.")}</p>
           <div class="opcoes">${opcoes.map((o, i) =>
             `<button type="button" class="opcao" data-i="${i}" aria-label="Opção ${i + 1}: ${falado(o.palavra)}">${azulejos(o.palavra, false)}</button>`).join("")}</div>
           <div class="resposta" aria-live="polite"></div>
@@ -98,16 +98,16 @@
     palco.querySelectorAll(".opcao").forEach(b => (b.disabled = true));
     botao.classList.add("certa");
     botao.innerHTML = azulejos(item.palavra, true);
-    const audio = item.audio ? `<button type="button" class="ouvir">🔊 ouvir</button>` : "";
+    const audio = item.audio ? `<button type="button" class="ouvir" aria-label="ouvir">🔊</button>` : "";
     palco.querySelector(".resposta").innerHTML =
-      `<div class="palavra" lang="unk">${item.palavra}</div><div class="pt">${item.pt}${audio}</div>`;
+      `<div class="palavra" lang="unk">${item.palavra}</div><div class="pt"><span class="so-professor">${item.pt}</span>${audio}</div>`;
     if (item.audio) {
       const som = new Audio(item.audio);
       palco.querySelector(".ouvir").onclick = () => { som.currentTime = 0; som.play(); };
       som.play().catch(() => {});
     }
     const ultima = pos === rodada.length - 1;
-    palco.querySelector(".acoes").innerHTML = `<button type="button" class="btn principal">${ultima ? "Ver resultado" : "Próxima →"}</button>`;
+    palco.querySelector(".acoes").innerHTML = `<button type="button" class="btn principal" aria-label="${ultima ? "Ver resultado" : "Próxima"}">${ultima ? "★" : "→"}</button>`;
     const prox = palco.querySelector(".acoes .btn");
     prox.focus();
     prox.onclick = () => { if (ultima) fim(); else { pos++; mostraPergunta(); } };
@@ -118,10 +118,10 @@
     const est = a === n ? 3 : a >= n * 0.6 ? 2 : 1;
     palco.innerHTML = `<div class="fim">
       <div class="estrelas" aria-label="${est} estrelas">${"★".repeat(est)}${"☆".repeat(3 - est)}</div>
-      <h2>Você acertou ${a} de ${n} na primeira tentativa!</h2>
+      <h2>${a} / ${n}</h2><p class="so-professor">Acertos na primeira tentativa.</p>
       <div class="opcoes" style="max-width:520px;margin:0 auto 18px">${rodada.map(r =>
-        `<div class="opcao" style="cursor:default">${azulejos(r.item.palavra, true)} <span class="pt" style="font-size:16px;color:var(--cinza)">${r.item.pt}</span></div>`).join("")}</div>
-      <button type="button" class="btn principal" id="denovo">Jogar de novo</button>
+        `<div class="opcao" style="cursor:default">${azulejos(r.item.palavra, true)} <span class="pt so-professor" style="font-size:16px;color:var(--cinza)">${r.item.pt}</span></div>`).join("")}</div>
+      <button type="button" class="btn principal" id="denovo" aria-label="Jogar de novo">↻</button>
     </div>`;
     $("#denovo").onclick = novaRodada;
   }

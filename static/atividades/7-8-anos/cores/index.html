@@ -26,12 +26,15 @@
   .cores-ficha b { font: 800 15pt "Courier New", monospace; letter-spacing: .06em; display: block; }
   .cores-ficha small { font-size: 10pt; color: #555; }
 </style>
+<link rel="stylesheet" href="../../comum/professor.css?v=1">
+<script src="../../comum/instrucoes.js?v=1"></script>
+<script src="../../comum/professor.js?v=1"></script>
 </head>
 <body>
 <header class="topo">
   <a class="volta" href="../">← Crianças de 7 a 8 anos</a>
-  <h1>Cores em Enawenê-Nawê</h1>
-  <p>Observe a cor e escolha a palavra correspondente em Enawenê-Nawê.</p>
+  <h1 data-i18n="cores.titulo">Cores em Enawenê-Nawê</h1>
+  <p data-i18n="cores.instrucao">Observe a cor e escolha a palavra correspondente em Enawenê-Nawê.</p>
   <div class="faixa"></div>
 </header>
 <main>
@@ -41,21 +44,21 @@
       <div id="amostra" class="quadro-cor" role="img" aria-label="Cor da pergunta"></div>
     </div>
     <div>
-      <p class="pergunta">Qual é o nome desta cor em Enawenê-Nawê?</p>
+      <p class="pergunta" data-i18n="cores.pergunta">Qual é o nome desta cor em Enawenê-Nawê?</p>
       <div id="opcoes" class="opcoes-cor"></div>
       <p id="retorno" aria-live="polite"></p>
       <div class="acoes">
-        <button type="button" class="btn" id="reiniciar">Reiniciar</button>
-        <button type="button" class="btn principal" id="proxima" disabled>Próxima →</button>
+        <button type="button" class="btn" id="reiniciar" aria-label="Reiniciar">↺</button>
+        <button type="button" class="btn principal" id="proxima" disabled aria-label="Próxima">→</button>
       </div>
     </div>
   </div>
   <div class="fim" id="fim" hidden>
     <div class="estrelas" id="estrelas"></div>
-    <h2>Atividade concluída</h2>
+    <h2>★</h2>
     <p id="resultado" aria-live="polite"></p>
     <div class="acoes" style="justify-content:center">
-      <button type="button" class="btn principal" id="denovo">Jogar novamente</button>
+      <button type="button" class="btn principal" id="denovo" aria-label="Jogar novamente">↻</button>
       <button type="button" class="btn" onclick="window.print()">Imprimir ficha para pintar</button>
     </div>
   </div>
@@ -90,13 +93,13 @@
   function iniciar() { perguntas = embaralhar(CORES); n = 0; pontos = 0; $("quiz").hidden = false; $("fim").hidden = true; mostrar(); }
   function mostrar() {
     var q = perguntas[n];
-    $("progresso").textContent = "Questão " + (n + 1) + " de " + perguntas.length;
-    $("pontos").textContent = "Pontos: " + pontos;
+    $("progresso").textContent = (n + 1) + " / " + perguntas.length;
+    $("pontos").textContent = "★ " + pontos;
     $("amostra").style.background = q[2];
     $("amostra").setAttribute("aria-label", q[1]);
     $("retorno").textContent = "";
     $("proxima").disabled = true;
-    $("proxima").textContent = n === perguntas.length - 1 ? "Ver resultado" : "Próxima →";
+    $("proxima").textContent = n === perguntas.length - 1 ? "★" : "→";
     var outras = embaralhar(palavras.filter(function (p) { return p !== q[0]; })).slice(0, 3);
     $("opcoes").innerHTML = "";
     embaralhar([q[0]].concat(outras)).forEach(function (p) {
@@ -107,9 +110,9 @@
         if (certo) pontos++;
         Array.prototype.forEach.call($("opcoes").children, function (o) { o.disabled = true; if (o.textContent === q[0]) o.classList.add("certa"); });
         if (!certo) b.classList.add("errada");
-        $("retorno").innerHTML = (certo ? "Muito bem! " : "A resposta é ") + "<b lang=\"unk\">" + q[0] + "</b>: " + q[1] + ".";
+        $("retorno").innerHTML = (certo ? "✓ " : "→ ") + "<b lang=\"unk\">" + q[0] + "</b><span class=\"so-professor\"> (" + q[1] + ")</span>";
         if (q[3]) { var som = new Audio(q[3]); som.play().catch(function () {}); }
-        $("pontos").textContent = "Pontos: " + pontos;
+        $("pontos").textContent = "★ " + pontos;
         $("proxima").disabled = false; $("proxima").focus();
       });
       $("opcoes").appendChild(b);
@@ -120,7 +123,7 @@
     if (n < perguntas.length) { mostrar(); return; }
     $("quiz").hidden = true; $("fim").hidden = false;
     var pct = Math.round(100 * pontos / perguntas.length);
-    $("resultado").textContent = "Você acertou " + pontos + " de " + perguntas.length + " cores (" + pct + "%).";
+    $("resultado").textContent = pontos + " / " + perguntas.length;
     $("estrelas").textContent = pct >= 90 ? "★★★" : pct >= 60 ? "★★☆" : "★☆☆";
   });
   $("reiniciar").addEventListener("click", iniciar);
@@ -130,7 +133,7 @@
   palavras.forEach(function (p) {
     var pt = CORES.filter(function (c) { return c[0] === p; }).map(function (c) { return c[1]; }).join(" ou ");
     var item = document.createElement("div"); item.className = "item";
-    item.innerHTML = '<div class="pintar"></div><div><b lang="unk">' + p + '</b><small>(' + pt + ')</small></div>';
+    item.innerHTML = '<div class="pintar"></div><div><b lang="unk">' + p + '</b><small class="so-professor">(' + pt + ')</small></div>';
     $("ficha").appendChild(item);
   });
   iniciar();

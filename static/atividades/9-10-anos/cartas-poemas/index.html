@@ -31,41 +31,44 @@
     .envelope { min-height: 80mm; }
   }
 </style>
+<link rel="stylesheet" href="../../comum/professor.css?v=1">
+<script src="../../comum/instrucoes.js?v=1"></script>
+<script src="../../comum/professor.js?v=1"></script>
 </head>
 <body>
 <header class="topo">
   <a class="volta" href="../index.html">← Crianças de 9 e 10 anos</a>
-  <p class="olho">ESCREVER PARA ALGUÉM</p>
-  <h1>Cartas, poemas e acrósticos</h1>
-  <p>Escreva uma carta, um poema ou um acróstico. Use palavras em Enawenê-Nawê do banco de palavras.</p>
+  <p class="olho so-professor">ESCREVER PARA ALGUÉM</p>
+  <h1 data-i18n="cartas-poemas.titulo">Cartas, poemas e acrósticos</h1>
+  <p class="so-professor">Escreva uma carta, um poema ou um acróstico. Use palavras em Enawenê-Nawê do banco de palavras.</p>
   <div class="faixa"></div>
 </header>
 <main>
   <div class="barra">
     <div class="abas" role="group" aria-label="O que vou escrever">
-      <button type="button" data-aba="carta" data-titulo="Minha carta">Carta</button>
-      <button type="button" data-aba="poema" data-titulo="Meu poema">Poema</button>
-      <button type="button" data-aba="acrostico" data-titulo="Meu acróstico">Acróstico</button>
+      <button data-i18n="cartas-poemas.aba.carta" type="button" data-aba="carta" data-titulo="Minha carta">Carta</button>
+      <button data-i18n="cartas-poemas.aba.poema" type="button" data-aba="poema" data-titulo="Meu poema">Poema</button>
+      <button data-i18n="cartas-poemas.aba.acrostico" type="button" data-aba="acrostico" data-titulo="Meu acróstico">Acróstico</button>
     </div>
     <div class="acoes-folha">
-      <button type="button" class="btn principal" data-acao="imprimir">Imprimir o que escrevi</button>
-      <button type="button" class="btn" data-acao="imprimir-branco">Imprimir folha em branco</button>
-      <button type="button" class="btn" data-acao="limpar">Apagar</button>
+      <button type="button" class="btn principal" data-acao="imprimir" aria-label="Imprimir o que escrevi" title="Imprimir o que escrevi">🖨 ✎</button>
+      <button type="button" class="btn" data-acao="imprimir-branco" aria-label="Imprimir folha em branco" title="Imprimir folha em branco">🖨 ☐</button>
+      <button type="button" class="btn" data-acao="limpar" aria-label="Apagar" title="Apagar">✕</button>
     </div>
   </div>
 
   <article class="folha">
-    <div class="folha-topo"><div><h2 data-titulo-aba>Minha carta</h2><p class="sub">Enawenê-Nawê · Crianças de 9 e 10 anos</p></div></div>
+    <div class="folha-topo"><div><h2 data-titulo-aba>Minha carta</h2><p class="sub so-professor">Enawenê-Nawê · Crianças de 9 e 10 anos</p></div></div>
     <div class="identifica">
-      <div><label for="nome">Nome</label><input id="nome" class="linha" data-campo="nome"></div>
-      <div><label for="turma">Turma</label><input id="turma" class="linha" data-campo="turma"></div>
-      <div><label for="data">Data</label><input id="data" class="linha" data-campo="data"></div>
+      <div><label for="nome">✎</label><input id="nome" class="linha" data-campo="nome"></div>
+      <div><label for="turma">👥</label><input id="turma" class="linha" data-campo="turma"></div>
+      <div><label for="data">📅</label><input id="data" class="linha" data-campo="data"></div>
     </div>
     <div class="faixa"></div>
 
     <!-- CARTA -->
     <section data-painel="carta">
-      <div class="nao-imprime"><span class="rotulo">Para quem escrever?</span>
+      <div class="nao-imprime"><span class="rotulo" data-i18n="cartas-poemas.rotulo.para-quem-escrever">Para quem escrever?</span>
         <div class="sugestoes" data-para>
           <button type="button">Para a minha avó ou o meu avô</button>
           <button type="button">Para um amigo de outra aldeia</button>
@@ -74,49 +77,49 @@
           <button type="button">Para um animal da mata</button>
         </div>
       </div>
-      <div class="carta-topo bloco"><div><span class="rotulo">Lugar e data</span><input class="linha" data-campo="c-lugar" placeholder="Aldeia…, dia… de… de…"></div></div>
-      <div class="bloco"><span class="rotulo">Saudação</span><input class="linha titulo" data-campo="c-saudacao" placeholder="Querida…, / Querido…,"></div>
+      <div class="carta-topo bloco"><div><span class="rotulo" data-i18n="cartas-poemas.rotulo.lugar-e-data">Lugar e data</span><input class="linha" data-campo="c-lugar" placeholder="Aldeia…, dia… de… de…"></div></div>
+      <div class="bloco"><span class="rotulo" data-i18n="cartas-poemas.rotulo.saudacao">Saudação</span><input class="linha titulo" data-campo="c-saudacao" placeholder="Querida…, / Querido…,"></div>
       <div data-banco="Pessoas,Natureza,Ações,Para dizer"></div>
-      <div class="bloco"><span class="rotulo">A carta</span><p class="ajuda">Conte uma novidade, faça uma pergunta e diga algo bonito para quem vai ler.</p>
+      <div class="bloco"><span class="rotulo" data-i18n="cartas-poemas.rotulo.a-carta">A carta</span><p class="ajuda" data-i18n="cartas-poemas.ajuda.conte-uma-novidade-faca">Conte uma novidade, faça uma pergunta e diga algo bonito para quem vai ler.</p>
         <div class="campo" style="--l:10" data-campo="c-corpo"></div></div>
       <div class="bloco duas">
-        <div><span class="rotulo">Despedida</span><input class="linha" data-campo="c-despedida" placeholder="Um abraço, / Com carinho,"></div>
-        <div><span class="rotulo">Assinatura</span><input class="linha" data-campo="c-assinatura"></div>
+        <div><span class="rotulo" data-i18n="cartas-poemas.rotulo.despedida">Despedida</span><input class="linha" data-campo="c-despedida" placeholder="Um abraço, / Com carinho,"></div>
+        <div><span class="rotulo" data-i18n="cartas-poemas.rotulo.assinatura">Assinatura</span><input class="linha" data-campo="c-assinatura"></div>
       </div>
-      <div class="bloco quebra"><span class="rotulo">Envelope (recorte, dobre e cole)</span>
+      <div class="bloco quebra"><span class="rotulo" data-i18n="cartas-poemas.rotulo.envelope-recorte-dobre-e">Envelope (recorte, dobre e cole)</span>
         <div class="envelope">
-          <div><span class="rotulo">Remetente (quem envia)</span><div class="campo" style="--l:3" data-campo="c-remetente"></div></div>
+          <div><span class="rotulo" data-i18n="cartas-poemas.rotulo.remetente-quem-envia">Remetente (quem envia)</span><div class="campo" style="--l:3" data-campo="c-remetente"></div></div>
           <div class="selo">selo</div>
-          <div class="para"><span class="rotulo">Destinatário (para quem vai)</span><div class="campo" style="--l:3" data-campo="c-destinatario"></div></div>
+          <div class="para"><span class="rotulo" data-i18n="cartas-poemas.rotulo.destinatario-para-quem-vai">Destinatário (para quem vai)</span><div class="campo" style="--l:3" data-campo="c-destinatario"></div></div>
         </div>
       </div>
     </section>
 
     <!-- POEMA -->
     <section data-painel="poema" hidden>
-      <p class="instrucao">Escreva um poema sobre algo de que você gosta: o rio, a floresta, a família, um animal. Use palavras em Enawenê-Nawê.</p>
-      <div class="bloco"><span class="rotulo">Título</span><input class="linha titulo" data-campo="p-titulo"></div>
+      <p class="instrucao" data-i18n="cartas-poemas.instrucao.escreva-um-poema-sobre">Escreva um poema sobre algo de que você gosta: o rio, a floresta, a família, um animal. Escreva em Enawenê-Nawê.</p>
+      <div class="bloco"><span class="rotulo" data-i18n="cartas-poemas.rotulo.titulo">Título</span><input class="linha titulo" data-campo="p-titulo"></div>
       <div data-banco="Natureza,Pessoas,Ações,Para dizer"></div>
-      <p class="ajuda">Dica: comece cada estrofe com <b>Eu vejo…</b>, <b>Eu ouço…</b>, <b>Eu sinto…</b> e <b>Eu gosto…</b></p>
+      <p class="ajuda" data-i18n="cartas-poemas.ajuda.dica-comece-cada-estrofe">Dica: comece cada estrofe com <b>Eu vejo…</b>, <b>Eu ouço…</b>, <b>Eu sinto…</b> e <b>Eu gosto…</b></p>
       <div class="bloco duas">
-        <div><span class="rotulo">Estrofe 1</span><div class="campo" style="--l:4" data-campo="p-e1" data-dica="Eu vejo…"></div></div>
-        <div><span class="rotulo">Estrofe 2</span><div class="campo" style="--l:4" data-campo="p-e2" data-dica="Eu ouço…"></div></div>
+        <div><span class="rotulo" data-i18n="cartas-poemas.rotulo.estrofe-1">Estrofe 1</span><div class="campo" style="--l:4" data-campo="p-e1" data-dica="Eu vejo…"></div></div>
+        <div><span class="rotulo" data-i18n="cartas-poemas.rotulo.estrofe-2">Estrofe 2</span><div class="campo" style="--l:4" data-campo="p-e2" data-dica="Eu ouço…"></div></div>
       </div>
       <div class="bloco duas">
-        <div><span class="rotulo">Estrofe 3</span><div class="campo" style="--l:4" data-campo="p-e3" data-dica="Eu sinto…"></div></div>
-        <div><span class="rotulo">Estrofe 4</span><div class="campo" style="--l:4" data-campo="p-e4" data-dica="Eu gosto…"></div></div>
+        <div><span class="rotulo" data-i18n="cartas-poemas.rotulo.estrofe-3">Estrofe 3</span><div class="campo" style="--l:4" data-campo="p-e3" data-dica="Eu sinto…"></div></div>
+        <div><span class="rotulo" data-i18n="cartas-poemas.rotulo.estrofe-4">Estrofe 4</span><div class="campo" style="--l:4" data-campo="p-e4" data-dica="Eu gosto…"></div></div>
       </div>
-      <div class="bloco"><span class="rotulo">Palavras que rimam no meu poema</span><input class="linha" data-campo="p-rimas"></div>
-      <div class="bloco"><span class="rotulo">Ilustração</span><div class="caixa-desenho" style="min-height:160px">Desenhe aqui no papel depois de imprimir.</div></div>
+      <div class="bloco"><span class="rotulo" data-i18n="cartas-poemas.rotulo.palavras-que-rimam-no">Palavras que rimam no meu poema</span><input class="linha" data-campo="p-rimas"></div>
+      <div class="bloco"><span class="rotulo" data-i18n="cartas-poemas.rotulo.ilustracao">Ilustração</span><div class="caixa-desenho" style="min-height:160px">✎ <span class="so-professor">Desenhe aqui no papel depois de imprimir.</span></div></div>
     </section>
 
     <!-- ACRÓSTICO -->
     <section data-painel="acrostico" hidden>
-      <p class="instrucao">Escreva a palavra de cima para baixo. Em cada linha, escreva uma palavra ou frase que comece com aquela letra.</p>
+      <p class="instrucao" data-i18n="cartas-poemas.instrucao.escreva-a-palavra-de">Escreva a palavra de cima para baixo. Em cada linha, escreva uma palavra ou frase que comece com aquela letra.</p>
       <div class="acro-palavra nao-imprime">
-        <div><span class="rotulo">Palavra do acróstico</span><input class="linha titulo" lang="unk" data-campo="a-palavra" maxlength="12" placeholder="seu nome ou uma palavra"></div>
+        <div><span class="rotulo" data-i18n="cartas-poemas.rotulo.palavra-do-acrostico">Palavra do acróstico</span><input class="linha titulo" lang="unk" data-campo="a-palavra" maxlength="12" placeholder="seu nome ou uma palavra"></div>
       </div>
-      <div class="nao-imprime"><span class="rotulo" style="margin-top:8px">Ideias em Enawenê-Nawê</span>
+      <div class="nao-imprime"><span class="rotulo" style="margin-top:8px" data-i18n="cartas-poemas.rotulo.ideias-em-enawene-nawe">Ideias em Enawenê-Nawê</span>
         <div class="sugestoes" data-acro>
           <button type="button" lang="unk" title="amigo">henonari</button>
           <button type="button" lang="unk" title="água, rio">one</button>
@@ -127,13 +130,13 @@
           <button type="button" lang="unk" title="aldeia">hotakiti</button>
         </div>
       </div>
-      <p class="ajuda">Desafio: escreva pelo menos uma linha em Enawenê-Nawê.</p>
+      <p class="ajuda" data-i18n="cartas-poemas.ajuda.desafio-escreva-pelo-menos">Escreva o acróstico em Enawenê-Nawê.</p>
       <div class="acro" id="acro"></div>
       <div data-banco style="margin-top:16px"></div>
     </section>
   </article>
 
-  <p class="dica-papel"><b>Para o papel:</b> a carta sai com um envelope na segunda folha. No acróstico, a folha em branco sai com oito quadrados para a criança escrever a própria palavra.</p>
+  <p class="dica-papel so-professor"><b>Para o papel:</b> a carta sai com um envelope na segunda folha. No acróstico, a folha em branco sai com oito quadrados para a criança escrever a própria palavra.</p>
 </main>
 <footer class="rodape">Plataforma Enawenê-Nawê · uso educativo, distribuição gratuita. Palavras do Dicionário Enawenê-Nawê; grafias a conferir com professoras e professores Enawenê-Nawê.</footer>
 <script src="../comum/palavras.js?v=2"></script>
@@ -144,7 +147,8 @@
   document.querySelectorAll("[data-para] button").forEach(function (b) {
     b.addEventListener("click", function () {
       var t = b.textContent;
-      escrever("c-saudacao", /mim/.test(t) ? "Querido eu do futuro," : /animal/.test(t) ? "Querido amigo da floresta (kaira)," : /professor/.test(t) ? "Querida professora / Querido professor," : /amigo/.test(t) ? "Querido amigo (metuia)," : "Querida avó / Querido avô,");
+      // só a palavra em Enawenê-Nawê, quando houver; a saudação a criança escreve na língua
+      escrever("c-saudacao", /animal/.test(t) ? "kaira," : /amigo/.test(t) ? "henonari," : "");
     });
   });
 

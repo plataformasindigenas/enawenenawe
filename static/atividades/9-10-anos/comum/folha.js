@@ -20,6 +20,11 @@
   var ouvintes = [];
   function mudou(id) { ouvintes.forEach(function (f) { f(id); }); }
 
+  /* instrução traduzível (comum/professor.js); sem ele, o português */
+  function T(chave, pt, tag) {
+    if (window.Professor) return window.Professor.no(chave, pt, tag);
+    var e = document.createElement(tag || "span"); e.textContent = pt; return e;
+  }
   function el(tag, attrs, filhos) {
     var e = document.createElement(tag);
     for (var k in attrs || {}) { if (k === "texto") e.textContent = attrs[k]; else e.setAttribute(k, attrs[k]); }
@@ -93,15 +98,15 @@
   function montarBanco(caixa) {
     var grupos = (caixa.dataset.banco || "").split(",").map(function (s) { return s.trim(); }).filter(Boolean);
     if (!grupos.length) grupos = Object.keys(window.BANCO || {});
-    caixa.appendChild(el("p", { "class": "banco-titulo", texto: "Banco de palavras Enawenê-Nawê" }));
-    caixa.appendChild(el("p", { "class": "banco-dica nao-imprime", texto: "Toque numa palavra para escrevê-la onde está o cursor." }));
+    caixa.appendChild(el("p", { "class": "banco-titulo" }, [T("folha.banco.titulo", "Banco de palavras Enawenê-Nawê")]));
+    caixa.appendChild(el("p", { "class": "banco-dica nao-imprime" }, [T("folha.banco.dica", "Toque numa palavra para escrevê-la onde está o cursor.")]));
     grupos.forEach(function (g) {
       var lista = (window.BANCO || {})[g]; if (!lista) return;
-      var linha = el("div", { "class": "banco-grupo" }, [el("span", { "class": "banco-nome", texto: g })]);
+      var linha = el("div", { "class": "banco-grupo" }, [el("span", { "class": "banco-nome so-professor", texto: g })]);
       lista.forEach(function (par) {
         var b = el("button", { type: "button", "class": "chip", lang: "unk", title: par[1] });
         b.appendChild(el("b", { texto: par[0] }));
-        b.appendChild(el("small", { lang: "pt-BR", texto: par[1] }));
+        b.appendChild(el("small", { lang: "pt-BR", "class": "so-professor", texto: par[1] }));
         b.addEventListener("mousedown", function (e) { e.preventDefault(); });
         b.addEventListener("click", function () { escreverNoCampo(par[0]); });
         linha.appendChild(b);
@@ -122,7 +127,7 @@
       q.appendChild(el("img", { src: f.img, alt: f.pt }));
       q.appendChild(el("span", { "class": "fig-nome", lang: "unk", texto: f.p }));
     } else {
-      q.appendChild(el("span", { "class": "fig-vazia nao-imprime", texto: q.dataset.dica || "Toque para escolher um desenho, ou deixe em branco e desenhe no papel." }));
+      q.appendChild(el("span", { "class": "fig-vazia nao-imprime" }, [document.createTextNode("🖼 ✎ "), el("span", { "class": "so-professor", texto: q.dataset.dica || "Toque para escolher um desenho, ou deixe em branco e desenhe no papel." })]));
     }
     atualizarCreditos();
   }
@@ -131,18 +136,18 @@
     if (!dialogo) {
       dialogo = el("dialog", { "class": "galeria", "aria-label": "Escolher figura" });
       var grade = el("div", { "class": "galeria-grade" });
-      var limpar = el("button", { type: "button", "class": "galeria-item galeria-branco" }, [el("span", { texto: "Sem figura: vou desenhar" })]);
+      var limpar = el("button", { type: "button", "class": "galeria-item galeria-branco", "aria-label": "Sem figura: vou desenhar" }, [el("span", { texto: "✎" })]);
       limpar.addEventListener("click", function () { escolher(""); });
       grade.appendChild(limpar);
       (window.FIGURAS || []).forEach(function (f) {
         var b = el("button", { type: "button", "class": "galeria-item" }, [
-          el("img", { src: f.img, alt: "", loading: "lazy" }), el("b", { lang: "unk", texto: f.p }), el("small", { texto: f.pt })]);
+          el("img", { src: f.img, alt: "", loading: "lazy" }), el("b", { lang: "unk", texto: f.p }), el("small", { "class": "so-professor", texto: f.pt })]);
         b.addEventListener("click", function () { escolher(f.img); });
         grade.appendChild(b);
       });
-      var fechar = el("button", { type: "button", "class": "btn" , texto: "Fechar" });
+      var fechar = el("button", { type: "button", "class": "btn" , texto: "✕", "aria-label": "Fechar" });
       fechar.addEventListener("click", function () { dialogo.close(); });
-      dialogo.appendChild(el("p", { "class": "galeria-titulo", texto: "Escolha uma figura" }));
+      dialogo.appendChild(el("p", { "class": "galeria-titulo", texto: "🖼" }));
       dialogo.appendChild(grade);
       dialogo.appendChild(fechar);
       document.body.appendChild(dialogo);
@@ -193,7 +198,7 @@
       botoes.forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-aba") === nome ? "true" : "false"); });
       document.querySelectorAll("[data-painel]").forEach(function (p) { p.hidden = p.getAttribute("data-painel") !== nome; });
       document.querySelectorAll("[data-titulo-aba]").forEach(function (t) {
-        var b = document.querySelector('[data-aba="' + nome + '"]'); t.textContent = b ? b.getAttribute("data-titulo") || b.textContent : "";
+        var b = document.querySelector('[data-aba="' + nome + '"]'); t.innerHTML = b ? b.innerHTML : "";
       });
       ultimoCampo = null; ultimaFaixa = null;
       atualizarCreditos();
@@ -249,7 +254,7 @@
         else if (a === "imprimir-branco") imprimirEmBranco();
         else if (a === "limpar") {
           if (!espera) {
-            b.textContent = "Toque de novo para apagar tudo"; b.classList.add("alerta");
+            b.textContent = "⚠ ✕ ?"; b.classList.add("alerta");
             espera = setTimeout(function () { b.textContent = texto; b.classList.remove("alerta"); espera = null; }, 3500);
             return;
           }
@@ -280,7 +285,7 @@
   }
 
   window.Folha = {
-    ler: ler, salvar: salvar, el: el, escrever: escreverNoCampo,
+    ler: ler, salvar: salvar, el: el, T: T, escrever: escreverNoCampo,
     aoMudar: function (f) { ouvintes.push(f); },
     prepararCampo: prepararCampo, recarregar: recarregar,
     esquecerCursor: function () { ultimoCampo = null; ultimaFaixa = null; }
