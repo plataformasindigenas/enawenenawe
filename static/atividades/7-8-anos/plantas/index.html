@@ -53,18 +53,18 @@
 </head>
 <body>
 <header class="topo">
-  <a class="volta" href="../">← Crianças de 7 a 8 anos</a>
+  <a class="volta" href="../" aria-label="Crianças de 7 a 8 anos">← <span class="so-professor">Crianças de 7 a 8 anos</span></a>
   <h1 data-i18n="plantas78.titulo">Plantas em Enawenê-Nawê</h1>
   <p data-i18n="plantas78.instrucao">Olhe a foto e descubra o nome da planta em Enawenê-Nawê. As plantas e os nomes são da página Etnobotânica da Plataforma.</p>
   <div class="faixa"></div>
 </header>
 <main>
-  <p class="cuidado"><span aria-hidden="true">🌿</span><span><b>Cuidado:</b> planta também é remédio. Não coma e não prepare plantas sem um adulto.</span></p>
+  <p class="cuidado"><span aria-hidden="true">🌿</span><span data-i18n="plantas78.cuidado"><b>Cuidado:</b> planta também é remédio. Não coma e não prepare plantas sem um adulto.</span></p>
 
   <div class="partes" role="group" aria-label="Escolha o jogo">
-    <button type="button" data-parte="qual" aria-pressed="true">Qual é a planta?</button>
-    <button type="button" data-parte="memoria" aria-pressed="false">Jogo da memória</button>
-    <button type="button" class="btn" onclick="window.print()">🖨 Imprimir folha</button>
+    <button type="button" data-parte="qual" aria-pressed="true" aria-label="Qual é a planta?">❓🌿</button>
+    <button type="button" data-parte="memoria" aria-pressed="false" aria-label="Jogo da memória">🃏🃏</button>
+    <button type="button" class="btn" onclick="window.print()" aria-label="Imprimir folha">🖨</button>
   </div>
 
   <section id="parte-qual">
@@ -72,7 +72,7 @@
       <div>
         <div class="placar"><span id="progresso"></span><b id="pontos"></b></div>
         <img id="foto" class="foto" alt="Foto de uma planta">
-        <p class="credito" id="credito"></p>
+        <p class="credito so-professor" id="credito"></p>
       </div>
       <div>
         <p class="pergunta" data-i18n="plantas78.pergunta">Qual é esta planta?</p>
@@ -98,7 +98,7 @@
     <div class="memoria" id="memoria"></div>
   </section>
 
-  <p class="creditos-cores" style="font-size:13px;color:var(--cinza);margin-top:18px">Nomes conferidos na
+  <p class="creditos-cores so-professor" style="font-size:13px;color:var(--cinza);margin-top:18px">Nomes conferidos na
     <a href="../../../pt/ethnobotany.html">Etnobotânica</a> e no <a href="../../../pt/dictionary/index.html">Dicionário</a> da Plataforma Enawenê-Nawê;
     fotos da Etnobotânica desta plataforma (autor e licença em revisão). Atividade adaptada das plataformas Terena e Boe Eno Moto. Grafias a conferir com professoras e professores Enawenê-Nawê.</p>
 </main>
@@ -116,7 +116,7 @@
   </section>
 </div>
 
-<footer class="rodape">Plataforma Enawenê-Nawê · uso educativo, distribuição gratuita.</footer>
+<footer class="rodape so-professor">Plataforma Enawenê-Nawê · uso educativo, distribuição gratuita.</footer>
 <script src="../../plantas-dados.js?v=1"></script>
 <script>
 (function () {

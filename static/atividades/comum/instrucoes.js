@@ -342,6 +342,10 @@ window.INSTRUCOES = {
   "pt": "Partes do corpo em Enawenê-Nawê",
   "unk": ""
  },
+ "plantas78.cuidado": {
+  "pt": "Cuidado: planta também é remédio. Não coma e não prepare plantas sem um adulto.",
+  "unk": ""
+ },
  "plantas78.instrucao": {
   "pt": "Olhe a foto e descubra o nome da planta em Enawenê-Nawê. As plantas e os nomes são da página Etnobotânica da Plataforma.",
   "unk": ""
@@ -526,8 +530,60 @@ window.INSTRUCOES = {
   "pt": "Eu acho que é melhor porque…",
   "unk": ""
  },
+ "debate.combinado1": {
+  "pt": "Uma pessoa fala de cada vez.",
+  "unk": ""
+ },
+ "debate.combinado2": {
+  "pt": "Levantar a mão para falar.",
+  "unk": ""
+ },
+ "debate.combinado3": {
+  "pt": "Ouvir até o fim.",
+  "unk": ""
+ },
+ "debate.combinado4": {
+  "pt": "Falar da ideia, não da pessoa.",
+  "unk": ""
+ },
+ "debate.combinado5": {
+  "pt": "Dar um motivo.",
+  "unk": ""
+ },
+ "debate.combinado6": {
+  "pt": "Pode mudar de opinião!",
+  "unk": ""
+ },
  "debate.folha": {
   "pt": "Folha de debate",
+  "unk": ""
+ },
+ "debate.frase1": {
+  "pt": "Eu concordo com… porque…",
+  "unk": ""
+ },
+ "debate.frase2": {
+  "pt": "Eu penso diferente porque…",
+  "unk": ""
+ },
+ "debate.frase3": {
+  "pt": "Posso completar a ideia?",
+  "unk": ""
+ },
+ "debate.frase4": {
+  "pt": "Por exemplo…",
+  "unk": ""
+ },
+ "debate.frase5": {
+  "pt": "Você pode explicar melhor?",
+  "unk": ""
+ },
+ "debate.passo1": {
+  "pt": "Escolha o tema (ou escreva outro na folha):",
+  "unk": ""
+ },
+ "debate.passo2": {
+  "pt": "Escreva os argumentos",
   "unk": ""
  },
  "debate.rotulo.combinados-do-debate": {
@@ -540,6 +596,10 @@ window.INSTRUCOES = {
  },
  "debate.rotulo.frases-que-ajudam": {
   "pt": "Frases que ajudam",
+  "unk": ""
+ },
+ "debate.rotulo.nome-ou-grupo": {
+  "pt": "Nome ou grupo",
   "unk": ""
  },
  "debate.rotulo.resultado-da-votacao": {
@@ -818,6 +878,30 @@ window.INSTRUCOES = {
   "pt": "da turma",
   "unk": ""
  },
+ "jornalzinho.pergunta.como": {
+  "pt": "Como?",
+  "unk": ""
+ },
+ "jornalzinho.pergunta.onde": {
+  "pt": "Onde?",
+  "unk": ""
+ },
+ "jornalzinho.pergunta.porque": {
+  "pt": "Por quê?",
+  "unk": ""
+ },
+ "jornalzinho.pergunta.quando": {
+  "pt": "Quando?",
+  "unk": ""
+ },
+ "jornalzinho.pergunta.que": {
+  "pt": "O que aconteceu?",
+  "unk": ""
+ },
+ "jornalzinho.pergunta.quem": {
+  "pt": "Com quem?",
+  "unk": ""
+ },
  "jornalzinho.rotulo.a-noticia": {
   "pt": "A notícia",
   "unk": ""
@@ -848,6 +932,26 @@ window.INSTRUCOES = {
  },
  "jornalzinho.rotulo.uma-frase-com-ela": {
   "pt": "Uma frase com ela",
+  "unk": ""
+ },
+ "jornalzinho.secao.entrevista": {
+  "pt": "ENTREVISTA",
+  "unk": ""
+ },
+ "jornalzinho.secao.noticia": {
+  "pt": "NOTÍCIA",
+  "unk": ""
+ },
+ "jornalzinho.secao.palavra": {
+  "pt": "PALAVRA ENAWENÊ-NAWÊ DA EDIÇÃO",
+  "unk": ""
+ },
+ "jornalzinho.secao.recados": {
+  "pt": "RECADOS E AVISOS",
+  "unk": ""
+ },
+ "jornalzinho.secao.tirinha": {
+  "pt": "TIRINHA",
   "unk": ""
  },
  "jornalzinho.titulo": {
@@ -1062,8 +1166,28 @@ window.INSTRUCOES = {
   "pt": "Resenha: “eu recomendo porque…”",
   "unk": ""
  },
+ "vogais.capa.alfabeto": {
+  "pt": "17 letras. As vogais estão em vermelho e as consoantes em preto. As vogais nasais (ã, ẽ, ĩ, õ) ficam junto da vogal simples.",
+  "unk": ""
+ },
+ "vogais.capa.consoantes": {
+  "pt": "Agora as palavras aparecem só com as consoantes. Qual delas combina com a imagem?",
+  "unk": ""
+ },
  "vogais.capa.titulo": {
   "pt": "Vogais e consoantes",
+  "unk": ""
+ },
+ "vogais.capa.vogais": {
+  "pt": "Cada palavra aparece só com as vogais. Olhe a imagem e descubra qual é a palavra.",
+  "unk": ""
+ },
+ "vogais.ficha.consoantes": {
+  "pt": "Olhe a imagem. As palavras abaixo estão escritas só com as consoantes. Circule a palavra certa e escreva a palavra inteira na linha.",
+  "unk": ""
+ },
+ "vogais.ficha.vogais": {
+  "pt": "Olhe a imagem. As palavras abaixo estão escritas só com as vogais (a, e, i, o, ã, ẽ, ĩ, õ). Circule a palavra certa e escreva a palavra inteira na linha.",
   "unk": ""
  },
  "vogais.instrucao.consoantes": {

@@ -32,7 +32,7 @@
 </head>
 <body>
 <header class="topo">
-  <a class="volta" href="../">← Crianças de 7 a 8 anos</a>
+  <a class="volta" href="../" aria-label="Crianças de 7 a 8 anos">← <span class="so-professor">Crianças de 7 a 8 anos</span></a>
   <h1 data-i18n="cores.titulo">Cores em Enawenê-Nawê</h1>
   <p data-i18n="cores.instrucao">Observe a cor e escolha a palavra correspondente em Enawenê-Nawê.</p>
   <div class="faixa"></div>
@@ -59,11 +59,11 @@
     <p id="resultado" aria-live="polite"></p>
     <div class="acoes" style="justify-content:center">
       <button type="button" class="btn principal" id="denovo" aria-label="Jogar novamente">↻</button>
-      <button type="button" class="btn" onclick="window.print()">Imprimir ficha para pintar</button>
+      <button type="button" class="btn" onclick="window.print()" aria-label="Imprimir ficha para pintar">🖨</button>
     </div>
   </div>
-  <p style="margin-top:16px"><button type="button" class="btn" onclick="window.print()">🖨 Imprimir ficha para pintar</button></p>
-  <p class="creditos-cores">Palavras do Dicionário Enawenê-Nawê, que também registra <i lang="unk">yota</i> (vermelho), <i lang="unk">kiye</i> (preto) e
+  <p style="margin-top:16px"><button type="button" class="btn" onclick="window.print()" aria-label="Imprimir ficha para pintar">🖨</button></p>
+  <p class="creditos-cores so-professor">Palavras do Dicionário Enawenê-Nawê, que também registra <i lang="unk">yota</i> (vermelho), <i lang="unk">kiye</i> (preto) e
     <i lang="unk">hotetero</i> (verde). Atividade adaptada das plataformas Boe Eno Moto e Terena. Grafias em revisão com professoras e professores Enawenê-Nawê.</p>
 </main>
 
@@ -78,7 +78,7 @@
   </section>
 </div>
 
-<footer class="rodape">Plataforma Enawenê-Nawê · uso educativo, distribuição gratuita.</footer>
+<footer class="rodape so-professor">Plataforma Enawenê-Nawê · uso educativo, distribuição gratuita.</footer>
 <script src="cores-dados.js?v=1"></script>
 <script>
 (function () {

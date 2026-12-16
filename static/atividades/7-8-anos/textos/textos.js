@@ -54,7 +54,7 @@
       <div class="progresso" aria-label="Pergunta ${q + 1} de ${T().perguntas.length}">${T().perguntas.map((_, i) =>
         `<span class="${i < q ? "feito" : i === q ? "agora" : ""}"></span>`).join("")}</div>
       <div class="cartao-texto pergunta-box">
-        <p class="pergunta">${P.unk ? `<span lang="unk">${esc(P.unk)}</span> <span class="so-professor pt-professor">(${esc(P.p)})</span>` : `<span class="instrucao-pt">${esc(P.p)}</span>`}</p>
+        <p class="pergunta">${P.unk ? `<span lang="unk">${esc(P.unk)}</span> <span class="so-professor pt-professor">(${esc(P.p)})</span>` : `<span class="so-crianca pede-professor" aria-hidden="true">👩‍🏫</span><span class="so-professor instrucao-pt">${esc(P.p)}</span>`}</p>
         <p class="nota">${P.palavras ? Professor.t("textos.toque.palavra", "Toque na palavra certa.") : Professor.t("textos.toque.frase", "Toque na frase do texto que responde.")}</p>
         <div class="escolhas${P.palavras ? " palavras" : ""}">${opcoes.map((o, i) =>
           `<button type="button" class="escolha" data-i="${i}" lang="unk">${esc(o.txt)}</button>`).join("")}</div>

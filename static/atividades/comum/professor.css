@@ -2,6 +2,8 @@
  * As crianças falam só Enawenê-Nawê: o português (traduções, nomes em português) fica escondido e
  * aparece só quando a professora ou o professor liga o botão "Professor". */
 body:not(.professor) .so-professor { display: none !important; }
+body.professor .so-crianca { display: none !important; }
+.pede-professor { font-style: normal; }
 .botao-professor { position: fixed; right: 12px; bottom: 12px; z-index: 50; font: 700 14px/1 "Nunito", "Trebuchet MS", system-ui, sans-serif;
   background: #fff; color: #2C1810; border: 2px solid #A83220; border-radius: 999px; padding: 9px 14px; cursor: pointer;
   box-shadow: 0 2px 6px rgba(0,0,0,.15); }
