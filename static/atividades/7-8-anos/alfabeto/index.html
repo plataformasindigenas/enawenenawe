@@ -8,13 +8,16 @@
 <link rel="stylesheet" href="alfabeto.css?v=1">
 <script src="alfabeto-dados.js?v=1"></script>
 <script defer src="alfabeto.js?v=1"></script>
+<link rel="stylesheet" href="../../comum/professor.css?v=1">
+<script src="../../comum/instrucoes.js?v=1"></script>
+<script src="../../comum/professor.js?v=1"></script>
 </head>
 <body>
 <main>
   <a class="return" href="../">← Crianças de 7 a 8 anos</a>
-  <p class="eyebrow">ALFABETO · ENAWENÊ-NAWÊ</p>
-  <h1>Alfabeto Enawenê-Nawê</h1>
-  <p class="lead">As 17 letras do alfabeto Enawenê-Nawê aparecem uma a uma, com música e uma palavra ilustrada para cada letra. Aperte <b>▶</b> e cante junto.</p>
+  <p class="eyebrow so-professor">ALFABETO · ENAWENÊ-NAWÊ</p>
+  <h1 data-i18n="alfabeto.titulo">Alfabeto Enawenê-Nawê</h1>
+  <p class="lead so-professor">As 17 letras do alfabeto Enawenê-Nawê aparecem uma a uma, com música e uma palavra ilustrada para cada letra. Aperte <b>▶</b> e cante junto.</p>
 
   <section class="player" aria-label="Vídeo do alfabeto Enawenê-Nawê">
     <div class="stage" id="stage" aria-live="polite">
@@ -29,7 +32,7 @@
         <div class="big-letter" id="bigLetter"><span class="upper" id="upper">A</span><span class="lower" id="lower">a</span></div>
         <figure class="word-card" id="wordCard">
           <img id="wordImage" src="" alt="">
-          <figcaption><span class="word" id="word" lang="unk"></span><span class="gloss" id="gloss"></span><span class="dots" id="dots" aria-hidden="true"></span></figcaption>
+          <figcaption><span class="word" id="word" lang="unk"></span><span class="gloss so-professor" id="gloss"></span><span class="dots" id="dots" aria-hidden="true"></span></figcaption>
         </figure>
       </div>
 
@@ -54,12 +57,12 @@
         <option value="0.8">0,8×</option>
         <option value="0.65">0,65×</option>
       </select>
-      <button id="glossToggle" type="button" hidden aria-pressed="false" title="Mostrar a palavra em português" aria-label="Mostrar português">PT</button>
+      <button id="glossToggle" class="so-professor" type="button" hidden aria-pressed="false" title="Mostrar a palavra em português" aria-label="Mostrar português">PT</button>
       <button id="full" type="button" aria-label="Tela cheia" title="Tela cheia">⛶</button>
     </div>
   </section>
 
-  <section class="teacher">
+  <section class="teacher so-professor">
     <p id="baixar" hidden><a class="download" href="alfabeto-enawene-nawe.mp4" download>Baixar o vídeo (MP4)</a> — versão com a melodia instrumental, para usar sem internet ou compartilhar.</p>
     <p class="note" id="status"></p>
     <p class="note">Alfabeto do Dicionário Enawenê-Nawê: a d e h i k l m n ñ o r s t w x y (veja CULTURA.md). Nenhuma palavra do Dicionário começa

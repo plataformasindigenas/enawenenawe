@@ -23,25 +23,28 @@
   @media screen and (max-width: 720px) { .manchete, .perguntas { grid-template-columns: 1fr; } }
   @media print { input.jornal-nome { font-size: 24pt; } .manchete { grid-template-columns: 1fr 55mm; } }
 </style>
+<link rel="stylesheet" href="../../comum/professor.css?v=1">
+<script src="../../comum/instrucoes.js?v=1"></script>
+<script src="../../comum/professor.js?v=1"></script>
 </head>
 <body>
 <header class="topo">
   <a class="volta" href="../index.html">← Crianças de 9 e 10 anos</a>
-  <p class="olho">NOTÍCIAS · ENTREVISTAS · TIRINHAS</p>
-  <h1>Jornalzinho da turma ou da família</h1>
-  <p>Seja repórter: escreva uma notícia, faça uma entrevista, desenhe uma tirinha e escolha a palavra Enawenê-Nawê da edição.</p>
+  <p class="olho so-professor">NOTÍCIAS · ENTREVISTAS · TIRINHAS</p>
+  <h1 data-i18n="jornalzinho.titulo">Jornalzinho da turma ou da família</h1>
+  <p class="so-professor">Seja repórter: escreva uma notícia, faça uma entrevista, desenhe uma tirinha e escolha a palavra Enawenê-Nawê da edição.</p>
   <div class="faixa"></div>
 </header>
 <main>
   <div class="barra">
     <div class="marcas" role="radiogroup" aria-label="Que jornal é este">
-      <label><input type="radio" name="tipo" data-campo="tipo" value="turma"> da turma</label>
-      <label><input type="radio" name="tipo" data-campo="tipo" value="familia"> da família</label>
+      <label><input type="radio" name="tipo" data-campo="tipo" value="turma"> <span data-i18n="jornalzinho.marca.da-turma">da turma</span></label>
+      <label><input type="radio" name="tipo" data-campo="tipo" value="familia"> <span data-i18n="jornalzinho.marca.da-familia">da família</span></label>
     </div>
     <div class="acoes-folha">
-      <button type="button" class="btn principal" data-acao="imprimir">Imprimir o que escrevi</button>
-      <button type="button" class="btn" data-acao="imprimir-branco">Imprimir folha em branco</button>
-      <button type="button" class="btn" data-acao="limpar">Apagar</button>
+      <button type="button" class="btn principal" data-acao="imprimir" aria-label="Imprimir o que escrevi" title="Imprimir o que escrevi">🖨 ✎</button>
+      <button type="button" class="btn" data-acao="imprimir-branco" aria-label="Imprimir folha em branco" title="Imprimir folha em branco">🖨 ☐</button>
+      <button type="button" class="btn" data-acao="limpar" aria-label="Apagar" title="Apagar">✕</button>
     </div>
   </div>
 
@@ -58,9 +61,9 @@
       <span class="secao">NOTÍCIA</span>
       <div class="manchete">
         <div>
-          <span class="rotulo">Manchete (o título da notícia)</span>
+          <span class="rotulo" data-i18n="jornalzinho.rotulo.manchete-o-titulo-da">Manchete (o título da notícia)</span>
           <input class="linha titulo" data-campo="manchete">
-          <p class="ajuda" style="margin-top:10px">Antes de escrever, responda:</p>
+          <p class="ajuda" style="margin-top:10px" data-i18n="jornalzinho.ajuda.antes-de-escrever-responda">Antes de escrever, responda:</p>
           <div class="perguntas">
             <div><label>O que aconteceu?</label><input class="linha" data-campo="n-que"></div>
             <div><label>Com quem?</label><input class="linha" data-campo="n-quem"></div>
@@ -70,19 +73,19 @@
             <div><label>Por quê?</label><input class="linha" data-campo="n-porque"></div>
           </div>
         </div>
-        <div><span class="rotulo">Foto ou desenho</span><div data-figura="n-fig"></div></div>
+        <div><span class="rotulo" data-i18n="jornalzinho.rotulo.foto-ou-desenho">Foto ou desenho</span><div data-figura="n-fig"></div></div>
       </div>
-      <span class="rotulo" style="margin-top:10px">A notícia</span>
+      <span class="rotulo" style="margin-top:10px" data-i18n="jornalzinho.rotulo.a-noticia">A notícia</span>
       <div class="campo" style="--l:8" data-campo="noticia" data-dica="Comece pelo mais importante…"></div>
     </section>
 
     <section class="bloco quebra">
       <span class="secao">ENTREVISTA</span>
       <div class="duas">
-        <div><span class="rotulo">Quem foi entrevistado</span><input class="linha" data-campo="e-quem"></div>
-        <div><span class="rotulo">Quem é (avó, professor, colega…)</span><input class="linha" data-campo="e-papel"></div>
+        <div><span class="rotulo" data-i18n="jornalzinho.rotulo.quem-foi-entrevistado">Quem foi entrevistado</span><input class="linha" data-campo="e-quem"></div>
+        <div><span class="rotulo" data-i18n="jornalzinho.rotulo.quem-e-avo-professor">Quem é (avó, professor, colega…)</span><input class="linha" data-campo="e-papel"></div>
       </div>
-      <p class="ajuda" style="margin-top:8px">Ideias de pergunta: Como era a aldeia quando você era criança? Qual é a sua palavra Enawenê-Nawê preferida? Do que você brincava?</p>
+      <p class="ajuda" style="margin-top:8px" data-i18n="jornalzinho.ajuda.ideias-de-pergunta-como">Ideias de pergunta: Como era a aldeia quando você era criança? Qual é a sua palavra Enawenê-Nawê preferida? Do que você brincava?</p>
       <div class="entrevista">
         <div class="par"><b class="p">P:</b><input class="linha" data-campo="e-p1"><b>R:</b><div class="campo" style="--l:2" data-campo="e-r1"></div></div>
         <div class="par"><b class="p">P:</b><input class="linha" data-campo="e-p2"><b>R:</b><div class="campo" style="--l:2" data-campo="e-r2"></div></div>
@@ -105,10 +108,10 @@
         <span class="secao">PALAVRA BORORO DA EDIÇÃO</span>
         <button type="button" class="btn nao-imprime" id="sortear" style="margin-left:6px">🎲 Sortear</button>
         <div class="duas" style="gap:10px">
-          <div><span class="rotulo">Palavra</span><input class="linha titulo" lang="unk" data-campo="pal"></div>
-          <div><span class="rotulo">Quer dizer</span><input class="linha" data-campo="pal-pt"></div>
+          <div><span class="rotulo" data-i18n="jornalzinho.rotulo.palavra">Palavra</span><input class="linha titulo" lang="unk" data-campo="pal"></div>
+          <div><span class="rotulo" data-i18n="jornalzinho.rotulo.quer-dizer">Quer dizer</span><input class="linha" data-campo="pal-pt"></div>
         </div>
-        <span class="rotulo" style="margin-top:6px">Uma frase com ela</span>
+        <span class="rotulo" style="margin-top:6px" data-i18n="jornalzinho.rotulo.uma-frase-com-ela">Uma frase com ela</span>
         <div class="campo" style="--l:2" data-campo="pal-frase"></div>
       </div>
       <div>
@@ -120,7 +123,7 @@
     <p class="creditos" data-creditos></p>
   </article>
 
-  <p class="dica-papel"><b>Para o papel:</b> o jornal sai em duas folhas A4 (notícia na primeira; entrevista, tirinha e recados na segunda).
+  <p class="dica-papel so-professor"><b>Para o papel:</b> o jornal sai em duas folhas A4 (notícia na primeira; entrevista, tirinha e recados na segunda).
     Cada grupo pode imprimir em branco, escrever à mão e colar fotos ou desenhos.</p>
 </main>
 <footer class="rodape">Plataforma Enawenê-Nawê · uso educativo, distribuição gratuita. Palavras do Dicionário Enawenê-Nawê; grafias a conferir com professoras e professores Enawenê-Nawê.</footer>

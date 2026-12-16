@@ -35,13 +35,16 @@
   @media screen and (max-width: 720px) { .lados, .ferramentas { grid-template-columns: 1fr; } .combinados { columns: 1; } }
   @media print { .lado h3 input { font-size: 14pt; } .combinados { font-size: 10pt; } .frases span { font-size: 9.5pt; padding: 0 3mm; } }
 </style>
+<link rel="stylesheet" href="../../comum/professor.css?v=1">
+<script src="../../comum/instrucoes.js?v=1"></script>
+<script src="../../comum/professor.js?v=1"></script>
 </head>
 <body>
 <header class="topo">
   <a class="volta" href="../index.html">← Crianças de 9 e 10 anos</a>
-  <p class="olho">PENSAR, FALAR E OUVIR</p>
-  <h1>Debate: o que é melhor?</h1>
-  <p>Escolha um tema, separe a turma em dois lados, escreva os argumentos e, no fim, votem.</p>
+  <p class="olho so-professor">PENSAR, FALAR E OUVIR</p>
+  <h1 data-i18n="debate.titulo">Debate: o que é melhor?</h1>
+  <p class="so-professor">Escolha um tema, separe a turma em dois lados, escreva os argumentos e, no fim, votem.</p>
   <div class="faixa"></div>
 </header>
 <main>
@@ -51,73 +54,73 @@
   <div class="barra">
     <b>2. Escreva os argumentos</b>
     <div class="acoes-folha">
-      <button type="button" class="btn principal" data-acao="imprimir">Imprimir o que escrevi</button>
-      <button type="button" class="btn" data-acao="imprimir-branco">Imprimir folha em branco</button>
-      <button type="button" class="btn" data-acao="limpar">Apagar</button>
+      <button type="button" class="btn principal" data-acao="imprimir" aria-label="Imprimir o que escrevi" title="Imprimir o que escrevi">🖨 ✎</button>
+      <button type="button" class="btn" data-acao="imprimir-branco" aria-label="Imprimir folha em branco" title="Imprimir folha em branco">🖨 ☐</button>
+      <button type="button" class="btn" data-acao="limpar" aria-label="Apagar" title="Apagar">✕</button>
     </div>
   </div>
 
   <article class="folha">
-    <div class="folha-topo"><div><h2>Folha de debate</h2><p class="sub">Enawenê-Nawê · Crianças de 9 e 10 anos</p></div></div>
+    <div class="folha-topo"><div><h2 data-i18n="debate.folha">Folha de debate</h2><p class="sub so-professor">Enawenê-Nawê · Crianças de 9 e 10 anos</p></div></div>
     <div class="identifica">
       <div><label for="nome">Nome ou grupo</label><input id="nome" class="linha" data-campo="nome"></div>
-      <div><label for="turma">Turma</label><input id="turma" class="linha" data-campo="turma"></div>
-      <div><label for="data">Data</label><input id="data" class="linha" data-campo="data"></div>
+      <div><label for="turma">👥</label><input id="turma" class="linha" data-campo="turma"></div>
+      <div><label for="data">📅</label><input id="data" class="linha" data-campo="data"></div>
     </div>
     <div class="faixa"></div>
 
     <div data-banco="Natureza,Pessoas,Ações,Para dizer"></div>
-    <div class="bloco"><span class="rotulo">Tema do debate</span><input class="linha titulo" data-campo="tema" placeholder="É melhor… ou…?"></div>
+    <div class="bloco"><span class="rotulo" data-i18n="debate.rotulo.tema-do-debate">Tema do debate</span><input class="linha titulo" data-campo="tema" placeholder="É melhor… ou…?"></div>
     <div class="lados bloco">
       <div class="lado">
         <h3><input class="linha" data-campo="ladoA" aria-label="Lado A" placeholder="Lado A"></h3>
-        <p class="ajuda">Eu acho que é melhor porque…</p>
+        <p class="ajuda" data-i18n="debate.ajuda.eu-acho-que-e">Eu acho que é melhor porque…</p>
         <div class="arg"><b>1</b><div class="campo" style="--l:2" data-campo="a1"></div></div>
         <div class="arg"><b>2</b><div class="campo" style="--l:2" data-campo="a2"></div></div>
         <div class="arg"><b>3</b><div class="campo" style="--l:2" data-campo="a3"></div></div>
-        <span class="rotulo">Um exemplo da nossa vida</span><div class="campo" style="--l:2" data-campo="a-ex"></div>
+        <span class="rotulo" data-i18n="debate.rotulo.um-exemplo-da-nossa">Um exemplo da nossa vida</span><div class="campo" style="--l:2" data-campo="a-ex"></div>
       </div>
       <div class="lado">
         <h3><input class="linha" data-campo="ladoB" aria-label="Lado B" placeholder="Lado B"></h3>
-        <p class="ajuda">Eu acho que é melhor porque…</p>
+        <p class="ajuda" data-i18n="debate.ajuda.eu-acho-que-e">Eu acho que é melhor porque…</p>
         <div class="arg"><b>1</b><div class="campo" style="--l:2" data-campo="b1"></div></div>
         <div class="arg"><b>2</b><div class="campo" style="--l:2" data-campo="b2"></div></div>
         <div class="arg"><b>3</b><div class="campo" style="--l:2" data-campo="b3"></div></div>
-        <span class="rotulo">Um exemplo da nossa vida</span><div class="campo" style="--l:2" data-campo="b-ex"></div>
+        <span class="rotulo" data-i18n="debate.rotulo.um-exemplo-da-nossa">Um exemplo da nossa vida</span><div class="campo" style="--l:2" data-campo="b-ex"></div>
       </div>
     </div>
-    <div class="bloco"><span class="rotulo">Um bom argumento do outro lado foi…</span><div class="campo" style="--l:2" data-campo="outro-lado"></div></div>
-    <div class="bloco"><span class="rotulo">Depois do debate, minha opinião é…</span><div class="campo" style="--l:2" data-campo="opiniao"></div></div>
+    <div class="bloco"><span class="rotulo" data-i18n="debate.rotulo.um-bom-argumento-do">Um bom argumento do outro lado foi…</span><div class="campo" style="--l:2" data-campo="outro-lado"></div></div>
+    <div class="bloco"><span class="rotulo" data-i18n="debate.rotulo.depois-do-debate-minha">Depois do debate, minha opinião é…</span><div class="campo" style="--l:2" data-campo="opiniao"></div></div>
     <div class="bloco duas">
-      <div><span class="rotulo">Combinados do debate</span>
+      <div><span class="rotulo" data-i18n="debate.rotulo.combinados-do-debate">Combinados do debate</span>
         <ol class="combinados"><li>Uma pessoa fala de cada vez.</li><li>Levantar a mão para falar.</li><li>Ouvir até o fim.</li><li>Falar da ideia, não da pessoa.</li><li>Dar um motivo.</li><li>Pode mudar de opinião!</li></ol></div>
-      <div><span class="rotulo">Frases que ajudam</span>
+      <div><span class="rotulo" data-i18n="debate.rotulo.frases-que-ajudam">Frases que ajudam</span>
         <div class="frases"><span>Eu concordo com… porque…</span><span>Eu penso diferente porque…</span><span>Posso completar a ideia?</span><span>Por exemplo…</span><span>Você pode explicar melhor?</span></div></div>
     </div>
-    <div class="bloco"><span class="rotulo">Resultado da votação</span>
-      <div class="duas"><div><input class="linha" data-campo="votosA" aria-label="Votos do lado A" placeholder="Lado A: ___ votos"></div><div><input class="linha" data-campo="votosB" aria-label="Votos do lado B" placeholder="Lado B: ___ votos"></div></div></div>
+    <div class="bloco"><span class="rotulo" data-i18n="debate.rotulo.resultado-da-votacao">Resultado da votação</span>
+      <div class="duas"><div><input class="linha" data-campo="votosA" aria-label="Votos do lado A" placeholder="A: ___"></div><div><input class="linha" data-campo="votosB" aria-label="Votos do lado B" placeholder="B: ___"></div></div></div>
   </article>
 
   <div class="ferramentas nao-imprime">
     <section class="ferramenta">
-      <h2>Tempo de fala</h2>
+      <h2 data-i18n="debate.tempo">Tempo de fala</h2>
       <div class="relogio" id="relogio" aria-live="off">1:00</div>
       <div class="acoes-folha">
         <button type="button" class="btn" data-seg="30">30 s</button>
         <button type="button" class="btn" data-seg="60">1 min</button>
         <button type="button" class="btn" data-seg="120">2 min</button>
-        <button type="button" class="btn principal" id="iniciar">Começar</button>
+        <button type="button" class="btn principal" id="iniciar" aria-label="Começar ou parar">▶</button>
       </div>
     </section>
     <section class="ferramenta">
-      <h2>Votação</h2>
+      <h2 data-i18n="debate.votacao">Votação</h2>
       <div class="votos">
-        <span id="nomeA">Lado A</span><button type="button" data-voto="A" data-d="-1" aria-label="Tirar um voto do lado A">−</button><output id="vA">0</output><button type="button" data-voto="A" data-d="1" aria-label="Dar um voto ao lado A">+</button>
-        <span id="nomeB">Lado B</span><button type="button" data-voto="B" data-d="-1" aria-label="Tirar um voto do lado B">−</button><output id="vB">0</output><button type="button" data-voto="B" data-d="1" aria-label="Dar um voto ao lado B">+</button>
+        <span id="nomeA">A</span><button type="button" data-voto="A" data-d="-1" aria-label="Tirar um voto do lado A">−</button><output id="vA">0</output><button type="button" data-voto="A" data-d="1" aria-label="Dar um voto ao lado A">+</button>
+        <span id="nomeB">B</span><button type="button" data-voto="B" data-d="-1" aria-label="Tirar um voto do lado B">−</button><output id="vB">0</output><button type="button" data-voto="B" data-d="1" aria-label="Dar um voto ao lado B">+</button>
       </div>
     </section>
   </div>
-  <p class="dica-papel"><b>Para o papel:</b> imprima uma folha em branco para cada grupo. Cada lado escreve seus três argumentos antes de começar a falar.</p>
+  <p class="dica-papel so-professor"><b>Para o papel:</b> imprima uma folha em branco para cada grupo. Cada lado escreve seus três argumentos antes de começar a falar.</p>
 </main>
 <footer class="rodape">Plataforma Enawenê-Nawê · uso educativo, distribuição gratuita.</footer>
 <script src="../comum/palavras.js?v=2"></script>
@@ -125,37 +128,40 @@
 <script>
 (function () {
   var TEMAS = [
-    ["É melhor praia ou campo?", "Praia", "Campo", ""],
-    ["É melhor brincar no rio ou na floresta?", "No rio (one)", "Na floresta (kaira)", "one · kaira"],
-    ["É melhor o dia ou a noite?", "O dia (herawakali)", "A noite (mekia)", "herawakali · mekia"],
-    ["Dia de chuva ou dia de sol?", "Chuva (takwana)", "Sol (kame)", "takwana · kame"],
-    ["É melhor ir à roça ou pescar?", "Ir à roça (hetalati)", "Pescar (kohase: peixe)", "hetalati · kohase"],
-    ["Ler um livro ou ouvir uma história contada?", "Ler um livro", "Ouvir uma história", ""],
-    ["É melhor brincar sozinho ou com os amigos?", "Sozinho", "Com os amigos (henonari)", "henonari"],
-    ["Criança deve ter celular?", "Sim", "Não", ""]
+    ["debate.tema.praia-campo", "É melhor praia ou campo?", "Praia", "Campo", ""],
+    ["debate.tema.rio-floresta", "É melhor brincar no rio ou na floresta?", "No rio (one)", "Na floresta (kaira)", "one · kaira"],
+    ["debate.tema.dia-noite", "É melhor o dia ou a noite?", "O dia (herawakali)", "A noite (mekia)", "herawakali · mekia"],
+    ["debate.tema.chuva-sol", "Dia de chuva ou dia de sol?", "Chuva (takwana)", "Sol (kame)", "takwana · kame"],
+    ["debate.tema.roca-pescar", "É melhor ir à roça ou pescar?", "Ir à roça (hetalati)", "Pescar (kohase: peixe)", "hetalati · kohase"],
+    ["debate.tema.livro-historia", "Ler um livro ou ouvir uma história contada?", "Ler um livro", "Ouvir uma história", ""],
+    ["debate.tema.sozinho-amigos", "É melhor brincar sozinho ou com os amigos?", "Sozinho", "Com os amigos (henonari)", "henonari"],
+    ["debate.tema.celular", "Criança deve ter celular?", "Sim", "Não", ""]
   ];
   var caixa = document.getElementById("temas");
   function escrever(id, v) { var c = document.querySelector('[data-campo="' + id + '"]'); c.value = v; c.dispatchEvent(new Event("input")); }
-  function marcar() { var t = Folha.ler("tema") || ""; caixa.querySelectorAll(".tema").forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.p === t ? "true" : "false"); }); }
-  TEMAS.forEach(function (t) {
-    var b = Folha.el("button", { type: "button", "class": "tema", "data-p": t[0] }, [Folha.el("b", { texto: t[0] })]);
-    if (t[3]) b.appendChild(Folha.el("small", { lang: "unk", texto: t[3] }));
-    b.addEventListener("click", function () { escrever("tema", t[0]); escrever("ladoA", t[1]); escrever("ladoB", t[2]); marcar(); nomes(); });
+  function marcar() { var t = Folha.ler("tema") || ""; caixa.querySelectorAll(".tema").forEach(function (b) { b.setAttribute("aria-pressed", (b.dataset.p === t || b.dataset.u === t) ? "true" : "false"); }); }
+  TEMAS.forEach(function (t0) {
+    var chave = t0[0], t = t0.slice(1);
+    // a criança vê as palavras em Enawenê-Nawê; a pergunta em português fica para o professor ler e dizer na língua
+    var unk = function (lado) { var m = /\(([^):]+)/.exec(lado); return m ? m[1].trim() : lado; };
+    var b = Folha.el("button", { type: "button", "class": "tema", "data-p": t[0], "data-u": t[3] ? t[3].replace(" · ", " ↔ ") : t[0] }, [Folha.el("b", { "class": t[3] ? "so-professor" : "" }, [Folha.T(chave, t[0])])]);
+    if (t[3]) b.appendChild(Folha.el("b", { lang: "unk", texto: t[3].replace(" · ", " ↔ ") }));
+    b.addEventListener("click", function () { escrever("tema", t[3] ? t[3].replace(" · ", " ↔ ") : t[0]); escrever("ladoA", unk(t[1])); escrever("ladoB", unk(t[2])); marcar(); nomes(); });
     caixa.appendChild(b);
   });
   marcar();
 
   /* votação */
   function nomes() {
-    document.getElementById("nomeA").textContent = Folha.ler("ladoA") || "Lado A";
-    document.getElementById("nomeB").textContent = Folha.ler("ladoB") || "Lado B";
+    document.getElementById("nomeA").textContent = Folha.ler("ladoA") || "A";
+    document.getElementById("nomeB").textContent = Folha.ler("ladoB") || "B";
   }
   var votos = { A: 0, B: 0 };
   document.querySelectorAll("[data-voto]").forEach(function (b) {
     b.addEventListener("click", function () {
       var l = b.dataset.voto; votos[l] = Math.max(0, votos[l] + parseInt(b.dataset.d, 10));
       document.getElementById("v" + l).textContent = votos[l];
-      escrever("votos" + l, (Folha.ler("lado" + l) || "Lado " + l) + ": " + votos[l] + (votos[l] === 1 ? " voto" : " votos"));
+      escrever("votos" + l, (Folha.ler("lado" + l) || l) + ": " + votos[l] + "");
     });
   });
   Folha.aoMudar(function (id) { if (id === "ladoA" || id === "ladoB") nomes(); if (id === "tema") marcar(); });
@@ -165,12 +171,12 @@
   /* relógio */
   var total = 60, resta = 60, timer = null, rel = document.getElementById("relogio"), ini = document.getElementById("iniciar");
   function mostrar() { rel.textContent = Math.floor(resta / 60) + ":" + String(resta % 60).padStart(2, "0"); rel.classList.toggle("fim", resta === 0); }
-  function parar() { clearInterval(timer); timer = null; ini.textContent = "Começar"; }
+  function parar() { clearInterval(timer); timer = null; ini.textContent = "▶"; }
   document.querySelectorAll("[data-seg]").forEach(function (b) { b.addEventListener("click", function () { parar(); total = resta = parseInt(b.dataset.seg, 10); mostrar(); }); });
   ini.addEventListener("click", function () {
     if (timer) { parar(); return; }
     if (resta === 0) resta = total;
-    ini.textContent = "Parar";
+    ini.textContent = "⏸";
     timer = setInterval(function () { resta--; mostrar(); if (resta <= 0) { resta = 0; mostrar(); parar(); } }, 1000);
   });
   mostrar();

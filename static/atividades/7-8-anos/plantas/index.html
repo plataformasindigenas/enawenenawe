@@ -47,12 +47,15 @@
   .desenho { border: 2px dashed #999; border-radius: 4mm; height: 40mm; margin-top: 3mm; display: flex; align-items: flex-end; padding: 3mm; font-size: 11pt; }
   .creditos-ficha { font-size: 7pt; color: #555; margin-top: 4mm; }
 </style>
+<link rel="stylesheet" href="../../comum/professor.css?v=1">
+<script src="../../comum/instrucoes.js?v=1"></script>
+<script src="../../comum/professor.js?v=1"></script>
 </head>
 <body>
 <header class="topo">
   <a class="volta" href="../">← Crianças de 7 a 8 anos</a>
-  <h1>Plantas em Enawenê-Nawê</h1>
-  <p>Olhe a foto e descubra o nome da planta em Enawenê-Nawê. As plantas e os nomes são da página Etnobotânica da Plataforma.</p>
+  <h1 data-i18n="plantas78.titulo">Plantas em Enawenê-Nawê</h1>
+  <p data-i18n="plantas78.instrucao">Olhe a foto e descubra o nome da planta em Enawenê-Nawê. As plantas e os nomes são da página Etnobotânica da Plataforma.</p>
   <div class="faixa"></div>
 </header>
 <main>
@@ -72,25 +75,25 @@
         <p class="credito" id="credito"></p>
       </div>
       <div>
-        <p class="pergunta">Qual é esta planta?</p>
+        <p class="pergunta" data-i18n="plantas78.pergunta">Qual é esta planta?</p>
         <div class="opcoes-planta" id="opcoes"></div>
         <p id="retorno" aria-live="polite"></p>
         <div class="acoes">
-          <button type="button" class="btn" id="reiniciar">Recomeçar</button>
-          <button type="button" class="btn principal" id="proxima" disabled>Próxima →</button>
+          <button type="button" class="btn" id="reiniciar" aria-label="Recomeçar">↺</button>
+          <button type="button" class="btn principal" id="proxima" disabled aria-label="Próxima">→</button>
         </div>
       </div>
     </div>
     <div class="fim" id="fim" hidden>
       <div class="estrelas" id="estrelas"></div>
-      <h2>Muito bem!</h2>
+      <h2>★</h2>
       <p id="resultado" aria-live="polite"></p>
-      <div class="acoes" style="justify-content:center"><button type="button" class="btn principal" id="denovo">Jogar de novo</button></div>
+      <div class="acoes" style="justify-content:center"><button type="button" class="btn principal" id="denovo" aria-label="Jogar de novo">↻</button></div>
     </div>
   </section>
 
   <section id="parte-memoria" hidden>
-    <div class="mem-topo"><span>Encontre a foto e o nome de cada planta.</span><span id="mem-placar"></span>
+    <div class="mem-topo"><span data-i18n="plantas78.memoria">Encontre a foto e o nome de cada planta.</span><span id="mem-placar"></span>
       <button type="button" class="btn" id="mem-novo">Novo jogo</button></div>
     <div class="memoria" id="memoria"></div>
   </section>
@@ -138,25 +141,25 @@
   function iniciar() { ordem = embaralhar(PLANTAS).slice(0, 8); n = 0; pontos = 0; $("quiz").hidden = false; $("fim").hidden = true; mostrar(); }
   function mostrar() {
     var q = ordem[n];
-    $("progresso").textContent = "Foto " + (n + 1) + " de " + ordem.length;
-    $("pontos").textContent = "Pontos: " + pontos;
+    $("progresso").textContent = (n + 1) + " / " + ordem.length;
+    $("pontos").textContent = "★ " + pontos;
     $("foto").src = q.foto; $("credito").textContent = "Foto: " + q.credito;
     $("retorno").textContent = ""; $("proxima").disabled = true;
-    $("proxima").textContent = n === ordem.length - 1 ? "Ver resultado" : "Próxima →";
+    $("proxima").textContent = n === ordem.length - 1 ? "★" : "→";
     var ops = $("opcoes"); ops.innerHTML = "";
     embaralhar([q].concat(embaralhar(PLANTAS.filter(function (p) { return p !== q; })).slice(0, 2))).forEach(function (p) {
       var b = mk("button", "opcao"); b.type = "button";
-      var g = mk("span", "", p.bor); g.lang = "unk"; b.appendChild(g); b.appendChild(mk("small", "", p.pt));
+      var g = mk("span", "", p.bor); g.lang = "unk"; b.appendChild(g); b.appendChild(mk("small", "so-professor", p.pt));
       b.addEventListener("click", function () {
         var certo = p === q; if (certo) pontos++;
         Array.prototype.forEach.call(ops.children, function (o) { o.disabled = true; });
         Array.prototype.forEach.call(ops.children, function (o) { if (o.firstChild.textContent === q.bor) o.classList.add("certa"); });
         if (!certo) b.classList.add("errada");
         $("retorno").innerHTML = "";
-        $("retorno").appendChild(document.createTextNode((certo ? "Muito bem! É " : "É ") + q.pt + ", em Enawenê-Nawê "));
+        $("retorno").appendChild(document.createTextNode(certo ? "✓ " : "→ "));
         var t = mk("b", "", q.bor); t.lang = "unk"; $("retorno").appendChild(t);
-        $("retorno").appendChild(document.createTextNode("."));
-        $("pontos").textContent = "Pontos: " + pontos;
+        $("retorno").appendChild(mk("span", "so-professor", " (" + q.pt + ")"));
+        $("pontos").textContent = "★ " + pontos;
         $("proxima").disabled = false; $("proxima").focus();
       });
       ops.appendChild(b);
@@ -165,7 +168,7 @@
   $("proxima").addEventListener("click", function () {
     n++; if (n < ordem.length) { mostrar(); return; }
     $("quiz").hidden = true; $("fim").hidden = false;
-    $("resultado").textContent = "Você acertou " + pontos + " de " + ordem.length + " plantas.";
+    $("resultado").textContent = pontos + " / " + ordem.length;
     $("estrelas").textContent = pontos >= 7 ? "★★★" : pontos >= 5 ? "★★☆" : "★☆☆";
   });
   $("reiniciar").addEventListener("click", iniciar);
@@ -180,7 +183,7 @@
     embaralhar(cartas).forEach(function (c) {
       var b = mk("button", "carta"); b.type = "button"; b.setAttribute("aria-label", "Carta virada");
       if (c.tipo === "foto") { var im = mk("img"); im.src = c.p.foto; im.alt = "Foto: " + c.p.pt; b.appendChild(im); }
-      else { var nm = mk("span", "nome", c.p.bor); nm.lang = "unk"; var sm = mk("small", "", c.p.pt); sm.lang = "pt-BR"; nm.appendChild(sm); b.appendChild(nm); }
+      else { var nm = mk("span", "nome", c.p.bor); nm.lang = "unk"; var sm = mk("small", "so-professor", c.p.pt); sm.lang = "pt-BR"; nm.appendChild(sm); b.appendChild(nm); }
       b.addEventListener("click", function () {
         if (travado || b.classList.contains("aberta") || b.classList.contains("feita")) return;
         b.classList.add("aberta"); b.setAttribute("aria-label", c.tipo === "foto" ? "Foto: " + c.p.pt : c.p.bor + ", " + c.p.pt);
@@ -200,7 +203,7 @@
     });
     placar();
   }
-  function placar() { $("mem-placar").textContent = feitos === 6 ? "Você encontrou os 6 pares em " + jogadas + " jogadas! ★" : "Pares: " + feitos + " de 6 · jogadas: " + jogadas; }
+  function placar() { $("mem-placar").textContent = feitos === 6 ? "★ 6 / 6 · " + jogadas : feitos + " / 6 · " + jogadas; }
   $("mem-novo").addEventListener("click", memoria);
 
   /* folha para imprimir: 5 fotos e 5 nomes misturados */
@@ -209,7 +212,7 @@
     var im = mk("img"); im.src = p.foto; im.alt = "";
     $("ficha-ligar").appendChild(im);
     var pt = mk("span", "ponto"); pt.appendChild(mk("span", "", "•")); pt.appendChild(mk("span", "", "•")); $("ficha-ligar").appendChild(pt);
-    var nm = mk("span", "nome-ficha", nomes[i].bor); nm.lang = "unk"; nm.appendChild(mk("small", "", nomes[i].pt));
+    var nm = mk("span", "nome-ficha", nomes[i].bor); nm.lang = "unk"; nm.appendChild(mk("small", "so-professor", nomes[i].pt));
     $("ficha-ligar").appendChild(nm);
   });
   $("ficha-creditos").textContent = "Plataforma Enawenê-Nawê · Fotos: " + cinco.map(function (p) { return p.bor + " (" + p.pt + ") " + p.credito; }).join(" · ") + ".";

@@ -220,7 +220,7 @@ escreve("7-8-anos/cores/cores-dados.js",
 # ---------- palavras cruzadas e caça-palavras ----------
 TEMAS_PAL = [
     ("Natureza e animais", [("kame", "Sol"), ("kayi", "Lua"), ("dolise", "Estrela"), ("takwana", "Chuva"), ("one", "Água, rio"),
-                            ("saili", "Pedra"), ("kalo", "Arara"), ("ixine", "Onça"), ("kohase", "Peixe"), ("kaxolo", "Cachorro")]),
+                            ("saili", "Pedra"), ("tolikase", "Tucano"), ("ixine", "Onça"), ("eyakali", "Jacaré"), ("kaxolo", "Cachorro")]),
     ("Corpo humano", [("edose", "Olho"), ("kanase", "Boca"), ("kailiti", "Nariz"), ("ekano", "Braço"), ("kexeti", "Pé"),
                       ("taliti", "Testa"), ("yonase", "Barriga"), ("heñoti", "Pescoço"), ("sewaliti", "Cabelo")]),
     ("Cores", [("alakaxi", "Vermelho"), ("oxekia", "Amarelo"), ("huiratero", "Azul"), ("horatero", "Verde"),
@@ -229,6 +229,22 @@ TEMAS_PAL = [
 for _, ws in TEMAS_PAL:
     for w, _ in ws:
         dic(w)
+
+# Pistas sem português para as crianças: imagem (desenho, aquarela ou foto da Fauna), número da figura
+# do corpo (atividades/img/corpo.svg) ou a própria cor. O português fica só para o professor.
+_NUM_CORPO = {p: i + 1 for i, (_, p) in enumerate(CORPO)}
+_COR = {p: c for p, _, c in CORES}
+
+
+def pista(w, pref="../../../"):
+    if w in _COR:
+        return {"cor": _COR[w]}
+    if w in _NUM_CORPO:
+        return {"num": _NUM_CORPO[w], "img": f"{pref}atividades/img/corpo.svg"}
+    if w == "ixine":  # Dicionário "onça"; foto da Fauna 3 (onça-parda), como no alfabeto
+        _, img = fauna(3)
+        return {"img": f"{pref}images/{img}"}
+    return {"img": f"{pref}atividades/img/{arquivo(w)}"}
 
 
 def cruzada(palavras, tam=12, tentativas=4000, semente=1):
@@ -264,7 +280,7 @@ def cruzada(palavras, tam=12, tentativas=4000, semente=1):
         def poe(w, rr, cc, dr, dc, clue):
             for i, ch in enumerate(w):
                 g[rr + dr * i][cc + dc * i] = ch
-            col.append({"r": rr, "c": cc, "dr": dr, "dc": dc, "w": w, "clue": clue})
+            col.append({"r": rr, "c": cc, "dr": dr, "dc": dc, "w": w, "clue": clue, "pista": pista(w.lower())})
         w0, c0 = ws[0]
         poe(w0.upper(), tam // 2, (tam - len(w0)) // 2, 0, 1, c0)
         for w, clue in ws[1:]:
@@ -294,7 +310,7 @@ escreve("7-8-anos/palavras-cruzadas/cruzadas-dados.js",
 escreve("7-8-anos/caca-palavras/caca-dados.js",
         "// Caça-palavras em Enawenê-Nawê. As letras de enchimento saem SÓ do alfabeto do Dicionário (17 letras).",
         "window.CACA = " + js({"alfabeto": "".join(ALFABETO).upper(),
-                               "temas": [{"name": n, "words": [[w.upper(), c] for w, c in ws]} for n, ws in TEMAS_PAL]}) + ";")
+                               "temas": [{"name": n, "words": [[w.upper(), c, pista(w)] for w, c in ws]} for n, ws in TEMAS_PAL]}) + ";")
 
 # ---------- textos para ler, interpretar e traduzir ----------
 def etno(pid, texto, pt):

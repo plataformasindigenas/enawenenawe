@@ -52,17 +52,17 @@
       a.classList.add("certo"); b.classList.add("certo"); a.disabled = b.disabled = true;
       linha(a.classList.contains("imagem") ? a : b, a.classList.contains("imagem") ? b : a);
       ligados++;
-      $("#aviso").textContent = ligados === POR_RODADA ? "Muito bem!" : "";
+      $("#aviso").textContent = ligados === POR_RODADA ? "★" : "";
       if (ligados === POR_RODADA) {
         const ultima = r === rodadas.length - 1;
-        $("#acoes").innerHTML = `<button type="button" class="btn principal">${ultima ? "Ver resultado" : "Próxima →"}</button>`;
+        $("#acoes").innerHTML = `<button type="button" class="btn principal" aria-label="${ultima ? "Ver resultado" : "Próxima"}">${ultima ? "★" : "→"}</button>`;
         const prox = $("#acoes .btn"); prox.focus();
         prox.onclick = () => { if (ultima) fim(); else { r++; mostraRodada(); } };
       }
     } else {
       erros++;
       [a, b].forEach(x => { x.classList.add("errado"); setTimeout(() => x.classList.remove("errado"), 350); });
-      $("#aviso").textContent = "Tente de novo.";
+      $("#aviso").textContent = "↻";
     }
   }
 
@@ -79,11 +79,11 @@
     const est = erros === 0 ? 3 : erros <= 3 ? 2 : 1;
     $("#jogo").innerHTML = `<div class="fim">
       <div class="estrelas" aria-label="${est} estrelas">${"★".repeat(est)}${"☆".repeat(3 - est)}</div>
-      <h2>Você ligou as ${todas.length} imagens!${erros ? ` (${erros} ${erros === 1 ? "tentativa errada" : "tentativas erradas"})` : ""}</h2>
-      <p>As palavras, com a tradução em português:</p>
-      <ul class="traducao">${todas.map(it => `<li><b lang="unk">${esc(it.palavra)}</b> — ${esc(it.pt)}</li>`).join("")}</ul>
+      <h2>${todas.length} ✓${erros ? ` · ${erros} ✗` : ""}</h2>
+      <p class="so-professor">As palavras, com a tradução em português:</p>
+      <ul class="traducao so-professor">${todas.map(it => `<li><b lang="unk">${esc(it.palavra)}</b> — ${esc(it.pt)}</li>`).join("")}</ul>
       ${todas.some(it => it.credito) ? `<p class="nota">Fotos: ${todas.filter(it => it.credito).map(it => `${esc(it.pt)}: ${esc(it.credito)}`).join(" · ")}.</p>` : ""}
-      <button type="button" class="btn principal" id="denovo">Jogar de novo</button>
+      <button type="button" class="btn principal" id="denovo" aria-label="Jogar de novo">↻</button>
     </div>`;
     $("#denovo").onclick = novoJogo;
   }

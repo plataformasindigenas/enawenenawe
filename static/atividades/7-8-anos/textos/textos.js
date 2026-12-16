@@ -1,14 +1,15 @@
 /* Ler, interpretar e traduzir — Atividades da Plataforma Enawenê-Nawê.
  * 1. Ler: o texto aparece só em Enawenê-Nawê.
  * 2. Interpretar: perguntas; a criança toca na palavra ou na frase do texto (em Enawenê-Nawê) que responde.
- * 3. Traduzir: a criança escreve a sua tradução de cada frase.
- * Fim: a tradução em português aparece ao lado da tradução da criança.
+ * 3. Copiar e desenhar: a criança copia cada frase em Enawenê-Nawê e desenha o que ela conta
+ *    (as crianças Enawenê-Nawê só aprendem português depois dos 15 anos; não há tradução para o português).
+ * Fim: a tradução em português fica só para o professor (botão Professor).
  */
 (function () {
   const $ = s => document.querySelector(s);
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const embaralha = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
-  const ETAPAS = ["1. Ler", "2. Interpretar", "3. Traduzir", "Tradução"];
+  const ETAPAS = ["1", "2", "3", "★"];
 
   const params = new URLSearchParams(location.search);
   let id = TEXTOS[params.get("texto")] ? params.get("texto") : Object.keys(TEXTOS)[0];
@@ -40,7 +41,7 @@
   function ler() {
     marcaEtapa();
     $("#jogo").innerHTML = `<div class="cartao-texto"><h2 lang="unk">${esc(T().titulo)}</h2>${texto(true)}</div><div class="acoes" id="acoes"></div>`;
-    botao("Já li. Responder às perguntas →", () => { etapa = 1; q = 0; acertos = 0; pergunta(); });
+    botao("→", () => { etapa = 1; q = 0; acertos = 0; pergunta(); });
   }
 
   function pergunta() {
@@ -53,8 +54,8 @@
       <div class="progresso" aria-label="Pergunta ${q + 1} de ${T().perguntas.length}">${T().perguntas.map((_, i) =>
         `<span class="${i < q ? "feito" : i === q ? "agora" : ""}"></span>`).join("")}</div>
       <div class="cartao-texto pergunta-box">
-        <p class="pergunta">${esc(P.p)}</p>
-        <p class="nota">${P.palavras ? "Toque na palavra certa." : "Toque na frase do texto que responde."}</p>
+        <p class="pergunta">${P.unk ? `<span lang="unk">${esc(P.unk)}</span> <span class="so-professor pt-professor">(${esc(P.p)})</span>` : `<span class="instrucao-pt">${esc(P.p)}</span>`}</p>
+        <p class="nota">${P.palavras ? Professor.t("textos.toque.palavra", "Toque na palavra certa.") : Professor.t("textos.toque.frase", "Toque na frase do texto que responde.")}</p>
         <div class="escolhas${P.palavras ? " palavras" : ""}">${opcoes.map((o, i) =>
           `<button type="button" class="escolha" data-i="${i}" lang="unk">${esc(o.txt)}</button>`).join("")}</div>
       </div>
@@ -65,7 +66,7 @@
       if (!errou) acertos++;
       document.querySelectorAll(".escolha").forEach(x => x.disabled = true); b.classList.add("certa");
       const ultima = q === T().perguntas.length - 1;
-      botao(ultima ? "Agora vamos traduzir →" : "Próxima →", () => { if (ultima) { etapa = 2; traduzir(); } else { q++; pergunta(); } }).focus();
+      botao("→", () => { if (ultima) { etapa = 2; traduzir(); } else { q++; pergunta(); } }).focus();
     });
   }
 
@@ -73,12 +74,12 @@
     marcaEtapa();
     const fr = frasesDeTexto();
     $("#jogo").innerHTML = `<div class="cartao-texto">
-        <h2>Escreva a sua tradução em português</h2>
-        <p class="nota">Acertou ${acertos} de ${T().perguntas.length} perguntas na primeira tentativa. Agora traduza cada frase do jeito que você entendeu.</p>
+        <h2>★ ${acertos} / ${T().perguntas.length}</h2>
+        <p class="nota">${Professor.t("textos.copiar", "Copie cada frase em Enawenê-Nawê. Depois, no papel, desenhe o que a frase conta.")}</p>
         <div class="traduzir">${fr.map((f, k) => `<label><span class="bor" lang="unk"><b>${k + 1}.</b> ${esc(f.bor)}</span>
-          <textarea data-k="${k}" placeholder="Sua tradução">${esc(respostas[k] || "")}</textarea></label>`).join("")}</div>
+          <textarea data-k="${k}" lang="unk" placeholder="…">${esc(respostas[k] || "")}</textarea></label>`).join("")}</div>
       </div><div class="acoes" id="acoes"></div>`;
-    botao("Terminei. Ver a tradução →", () => {
+    botao("✓", () => {
       respostas = [...document.querySelectorAll(".traduzir textarea")].map(t => t.value.trim());
       etapa = 3; fim();
     });
@@ -88,14 +89,15 @@
     marcaEtapa();
     const fr = frasesDeTexto();
     $("#jogo").innerHTML = `<div class="cartao-texto">
-        <h2>${esc(T().tituloPt)}: compare com a sua tradução</h2>
+        <h2 lang="unk">${esc(T().titulo)}</h2>
         <div class="comparar">${fr.map((f, k) => `<div class="bloco">
           <div class="bor" lang="unk">${k + 1}. ${esc(f.bor)}</div>
-          <p class="sua">Sua tradução: ${respostas[k] ? esc(respostas[k]) : "<i>(em branco)</i>"}</p>
-          <p class="pt">Tradução: ${esc(f.pt)}</p></div>`).join("")}</div>
+          <p class="sua" lang="unk">✎ ${respostas[k] ? esc(respostas[k]) : "—"}</p>
+          <p class="pt so-professor">Tradução: ${esc(f.pt)}</p></div>`).join("")}</div>
+        <p class="so-professor"><b>${esc(T().tituloPt)}</b></p>
         <p class="fonte">Fonte: ${esc(T().fonte)}</p>
       </div><div class="acoes" id="acoes"></div>`;
-    botao("Fazer de novo", comeca);
+    botao("↻", comeca);
   }
 
   botoes();

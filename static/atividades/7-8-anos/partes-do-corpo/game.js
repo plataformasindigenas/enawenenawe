@@ -6,11 +6,11 @@ const norm = s => s.normalize('NFC').trim().toLowerCase();
 parts.forEach((part, i) => {
   const n = i + 1;
   const row = document.createElement('label'); row.className = 'field';
-  const title = document.createElement('span'); title.textContent = n + '. ' + part.pt;
+  const title = document.createElement('span'); title.innerHTML = n + '. <span class="so-professor">' + part.pt + '</span>';
   const input = document.createElement('input'); input.type = 'text'; input.autocomplete = 'off'; input.spellcheck = false; input.lang = 'unk';
-  input.dataset.answers = part.aceita.join('|'); input.placeholder = 'Nome em Enawenê-Nawê'; input.setAttribute('aria-label', n + '. ' + part.pt + ' em Enawenê-Nawê');
+  input.dataset.answers = part.aceita.join('|'); input.placeholder = '…'; input.setAttribute('aria-label', n + '. ' + part.pt + ' em Enawenê-Nawê');
   const result = document.createElement('small'); result.className = 'solution'; result.hidden = true;
-  result.textContent = 'Resposta: ' + part.aceita.join(' ou ');
+  result.textContent = '✓ ' + part.aceita.join(' · ');
   if (part.audio) {
     const b = document.createElement('button'); b.type = 'button'; b.className = 'secondary'; b.textContent = '🔊';
     b.style.cssText = 'padding:2px 8px;margin-left:6px'; b.setAttribute('aria-label', 'Ouvir ' + part.palavra);
@@ -27,7 +27,7 @@ $('#show').addEventListener('click', () => {
     input.classList.toggle('certo', !showing && input.dataset.answers.split('|').includes(norm(input.value)));
   });
   $('#show').dataset.showing = showing ? 'no' : 'yes';
-  $('#show').textContent = showing ? 'Mostrar resultado' : 'Ocultar resultado';
+  $('#show').textContent = showing ? '✓' : '✕';
   $('#feedback').textContent = showing ? 'Respostas ocultadas.' : 'Respostas exibidas abaixo de cada campo.';
 });
 $('#reset').addEventListener('click', () => {
