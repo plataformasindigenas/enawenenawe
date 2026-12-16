@@ -41,18 +41,18 @@
 </head>
 <body>
 <header class="topo">
-  <a class="volta" href="../index.html">← Crianças de 9 e 10 anos</a>
+  <a class="volta" href="../index.html" aria-label="Crianças de 9 e 10 anos">← <span class="so-professor">Crianças de 9 e 10 anos</span></a>
   <p class="olho so-professor">PENSAR, FALAR E OUVIR</p>
   <h1 data-i18n="debate.titulo">Debate: o que é melhor?</h1>
   <p class="so-professor">Escolha um tema, separe a turma em dois lados, escreva os argumentos e, no fim, votem.</p>
   <div class="faixa"></div>
 </header>
 <main>
-  <p class="nao-imprime" style="margin:0 0 8px"><b>1. Escolha o tema</b> (ou escreva outro na folha):</p>
+  <p class="nao-imprime" style="margin:0 0 8px"><b>1.</b> <span data-i18n="debate.passo1">Escolha o tema (ou escreva outro na folha):</span></p>
   <div class="temas-debate nao-imprime" id="temas"></div>
 
   <div class="barra">
-    <b>2. Escreva os argumentos</b>
+    <b>2. <span data-i18n="debate.passo2">Escreva os argumentos</span></b>
     <div class="acoes-folha">
       <button type="button" class="btn principal" data-acao="imprimir" aria-label="Imprimir o que escrevi" title="Imprimir o que escrevi">🖨 ✎</button>
       <button type="button" class="btn" data-acao="imprimir-branco" aria-label="Imprimir folha em branco" title="Imprimir folha em branco">🖨 ☐</button>
@@ -63,7 +63,7 @@
   <article class="folha">
     <div class="folha-topo"><div><h2 data-i18n="debate.folha">Folha de debate</h2><p class="sub so-professor">Enawenê-Nawê · Crianças de 9 e 10 anos</p></div></div>
     <div class="identifica">
-      <div><label for="nome">Nome ou grupo</label><input id="nome" class="linha" data-campo="nome"></div>
+      <div><label for="nome" data-i18n="debate.rotulo.nome-ou-grupo">Nome ou grupo</label><input id="nome" class="linha" data-campo="nome"></div>
       <div><label for="turma">👥</label><input id="turma" class="linha" data-campo="turma"></div>
       <div><label for="data">📅</label><input id="data" class="linha" data-campo="data"></div>
     </div>
@@ -93,9 +93,9 @@
     <div class="bloco"><span class="rotulo" data-i18n="debate.rotulo.depois-do-debate-minha">Depois do debate, minha opinião é…</span><div class="campo" style="--l:2" data-campo="opiniao"></div></div>
     <div class="bloco duas">
       <div><span class="rotulo" data-i18n="debate.rotulo.combinados-do-debate">Combinados do debate</span>
-        <ol class="combinados"><li>Uma pessoa fala de cada vez.</li><li>Levantar a mão para falar.</li><li>Ouvir até o fim.</li><li>Falar da ideia, não da pessoa.</li><li>Dar um motivo.</li><li>Pode mudar de opinião!</li></ol></div>
+        <ol class="combinados"><li data-i18n="debate.combinado1">Uma pessoa fala de cada vez.</li><li data-i18n="debate.combinado2">Levantar a mão para falar.</li><li data-i18n="debate.combinado3">Ouvir até o fim.</li><li data-i18n="debate.combinado4">Falar da ideia, não da pessoa.</li><li data-i18n="debate.combinado5">Dar um motivo.</li><li data-i18n="debate.combinado6">Pode mudar de opinião!</li></ol></div>
       <div><span class="rotulo" data-i18n="debate.rotulo.frases-que-ajudam">Frases que ajudam</span>
-        <div class="frases"><span>Eu concordo com… porque…</span><span>Eu penso diferente porque…</span><span>Posso completar a ideia?</span><span>Por exemplo…</span><span>Você pode explicar melhor?</span></div></div>
+        <div class="frases"><span data-i18n="debate.frase1">Eu concordo com… porque…</span><span data-i18n="debate.frase2">Eu penso diferente porque…</span><span data-i18n="debate.frase3">Posso completar a ideia?</span><span data-i18n="debate.frase4">Por exemplo…</span><span data-i18n="debate.frase5">Você pode explicar melhor?</span></div></div>
     </div>
     <div class="bloco"><span class="rotulo" data-i18n="debate.rotulo.resultado-da-votacao">Resultado da votação</span>
       <div class="duas"><div><input class="linha" data-campo="votosA" aria-label="Votos do lado A" placeholder="A: ___"></div><div><input class="linha" data-campo="votosB" aria-label="Votos do lado B" placeholder="B: ___"></div></div></div>
@@ -107,8 +107,8 @@
       <div class="relogio" id="relogio" aria-live="off">1:00</div>
       <div class="acoes-folha">
         <button type="button" class="btn" data-seg="30">30 s</button>
-        <button type="button" class="btn" data-seg="60">1 min</button>
-        <button type="button" class="btn" data-seg="120">2 min</button>
+        <button type="button" class="btn" data-seg="60">⏱ 1</button>
+        <button type="button" class="btn" data-seg="120">⏱ 2</button>
         <button type="button" class="btn principal" id="iniciar" aria-label="Começar ou parar">▶</button>
       </div>
     </section>
@@ -122,7 +122,7 @@
   </div>
   <p class="dica-papel so-professor"><b>Para o papel:</b> imprima uma folha em branco para cada grupo. Cada lado escreve seus três argumentos antes de começar a falar.</p>
 </main>
-<footer class="rodape">Plataforma Enawenê-Nawê · uso educativo, distribuição gratuita.</footer>
+<footer class="rodape so-professor">Plataforma Enawenê-Nawê · uso educativo, distribuição gratuita.</footer>
 <script src="../comum/palavras.js?v=2"></script>
 <script src="../comum/folha.js?v=2"></script>
 <script>

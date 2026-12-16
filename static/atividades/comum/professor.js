@@ -13,13 +13,15 @@
   var I = window.INSTRUCOES || {};
   function ligado() { try { return localStorage.getItem(CHAVE) === "1"; } catch (e) { return false; } }
   function aplica(on) { document.body.classList.toggle("professor", on); if (botao) botao.setAttribute("aria-pressed", String(on)); }
+  // sem tradução: a criança vê só 👩‍🏫 ("pergunte ao professor"); o português fica no modo professor
+  var MARCA = '<span class="so-crianca pede-professor" title="👩‍🏫" aria-hidden="true">👩‍🏫</span>';
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
 
   /* HTML de uma instrução: Enawenê-Nawê para a criança (quando houver) e português para o professor. */
   function t(chave, ptPadrao) {
     var it = I[chave] || {}, pt = it.pt || ptPadrao || "";
     if (it.unk) return '<span lang="unk">' + esc(it.unk) + '</span> <span class="so-professor pt-professor">(' + esc(pt) + ')</span>';
-    return '<span class="instrucao-pt">' + esc(pt) + '</span>';
+    return MARCA + '<span class="so-professor instrucao-pt">' + esc(pt) + '</span>';
   }
   function traduzPagina(raiz) {
     (raiz || document).querySelectorAll("[data-i18n]").forEach(function (el) {
@@ -27,7 +29,7 @@
       var pt = el.textContent.replace(/\s+/g, " ").trim(), it = I[el.dataset.i18n] || {};
       // sem tradução ainda: mantém o português da página (com negrito, palavras em Enawenê-Nawê etc.)
       if (it.unk) el.innerHTML = t(el.dataset.i18n, pt);
-      else el.innerHTML = '<span class="instrucao-pt">' + el.innerHTML.trim() + '</span>';
+      else el.innerHTML = MARCA + '<span class="so-professor instrucao-pt">' + el.innerHTML.trim() + '</span>';
       el.dataset.i18nFeito = "1";
     });
   }

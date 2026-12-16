@@ -37,7 +37,7 @@
 </head>
 <body>
 <header class="topo">
-  <a class="volta" href="../index.html">← Crianças de 9 e 10 anos</a>
+  <a class="volta" href="../index.html" aria-label="Crianças de 9 e 10 anos">← <span class="so-professor">Crianças de 9 e 10 anos</span></a>
   <p class="olho so-professor">ESCREVER PARA ALGUÉM</p>
   <h1 data-i18n="cartas-poemas.titulo">Cartas, poemas e acrósticos</h1>
   <p class="so-professor">Escreva uma carta, um poema ou um acróstico. Use palavras em Enawenê-Nawê do banco de palavras.</p>
@@ -70,11 +70,11 @@
     <section data-painel="carta">
       <div class="nao-imprime"><span class="rotulo" data-i18n="cartas-poemas.rotulo.para-quem-escrever">Para quem escrever?</span>
         <div class="sugestoes" data-para>
-          <button type="button">Para a minha avó ou o meu avô</button>
-          <button type="button">Para um amigo de outra aldeia</button>
-          <button type="button">Para a professora ou o professor</button>
-          <button type="button">Para mim, daqui a 10 anos</button>
-          <button type="button">Para um animal da mata</button>
+          <button type="button" data-quem="avos" aria-label="Para a minha avó ou o meu avô">👵👴</button>
+          <button type="button" data-quem="amigo" aria-label="Para um amigo de outra aldeia">🧒🏘️</button>
+          <button type="button" data-quem="professor" aria-label="Para a professora ou o professor">👩‍🏫</button>
+          <button type="button" data-quem="eu" aria-label="Para mim, daqui a 10 anos">🧒➜10</button>
+          <button type="button" data-quem="animal" aria-label="Para um animal da mata">🐾</button>
         </div>
       </div>
       <div class="carta-topo bloco"><div><span class="rotulo" data-i18n="cartas-poemas.rotulo.lugar-e-data">Lugar e data</span><input class="linha" data-campo="c-lugar" placeholder="Aldeia…, dia… de… de…"></div></div>
@@ -89,7 +89,7 @@
       <div class="bloco quebra"><span class="rotulo" data-i18n="cartas-poemas.rotulo.envelope-recorte-dobre-e">Envelope (recorte, dobre e cole)</span>
         <div class="envelope">
           <div><span class="rotulo" data-i18n="cartas-poemas.rotulo.remetente-quem-envia">Remetente (quem envia)</span><div class="campo" style="--l:3" data-campo="c-remetente"></div></div>
-          <div class="selo">selo</div>
+          <div class="selo" aria-label="selo">✉</div>
           <div class="para"><span class="rotulo" data-i18n="cartas-poemas.rotulo.destinatario-para-quem-vai">Destinatário (para quem vai)</span><div class="campo" style="--l:3" data-campo="c-destinatario"></div></div>
         </div>
       </div>
@@ -138,7 +138,7 @@
 
   <p class="dica-papel so-professor"><b>Para o papel:</b> a carta sai com um envelope na segunda folha. No acróstico, a folha em branco sai com oito quadrados para a criança escrever a própria palavra.</p>
 </main>
-<footer class="rodape">Plataforma Enawenê-Nawê · uso educativo, distribuição gratuita. Palavras do Dicionário Enawenê-Nawê; grafias a conferir com professoras e professores Enawenê-Nawê.</footer>
+<footer class="rodape so-professor">Plataforma Enawenê-Nawê · uso educativo, distribuição gratuita. Palavras do Dicionário Enawenê-Nawê; grafias a conferir com professoras e professores Enawenê-Nawê.</footer>
 <script src="../comum/palavras.js?v=2"></script>
 <script src="../comum/folha.js?v=2"></script>
 <script>
@@ -146,7 +146,7 @@
   function escrever(id, v) { var c = document.querySelector('[data-campo="' + id + '"]'); c.value = v; c.dispatchEvent(new Event("input")); }
   document.querySelectorAll("[data-para] button").forEach(function (b) {
     b.addEventListener("click", function () {
-      var t = b.textContent;
+      var t = b.dataset.quem || "";
       // só a palavra em Enawenê-Nawê, quando houver; a saudação a criança escreve na língua
       escrever("c-saudacao", /animal/.test(t) ? "kaira," : /amigo/.test(t) ? "henonari," : "");
     });

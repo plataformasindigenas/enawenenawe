@@ -52,9 +52,10 @@
   const $ = s => document.querySelector(s);
   const palco = $("#jogo");
 
+  const ICONE_TEMA = { objetos: "🏹🌿", animais: "🐾" };
   function botoesTema() {
     $("#temas").innerHTML = Object.entries(TEMAS).map(([k, t]) =>
-      `<button type="button" data-tema="${k}" aria-pressed="${k === tema}">${t.titulo}</button>`).join("");
+      `<button type="button" data-tema="${k}" aria-pressed="${k === tema}" aria-label="${t.titulo}">${ICONE_TEMA[k] || t.titulo}</button>`).join("");
     $("#temas").querySelectorAll("button").forEach(b => b.onclick = () => {
       tema = b.dataset.tema; history.replaceState(null, "", "?tema=" + tema); botoesTema(); novaRodada(); montaFicha();
     });
@@ -132,21 +133,23 @@
     const r = rng(MODO === "vogais" ? 7 : 11);
     const lista = embaralha(itens, r).slice(0, 8).map(item => ({ item, opcoes: opcoesPara(item, itens, r) }));
     const titulo = MODO === "vogais" ? "Só as vogais" : "Só as consoantes";
+    // a folha da criança vai só na língua: a instrução em português fica para o professor (👩‍🏫)
     const instr = MODO === "vogais"
-      ? "Olhe a imagem. As palavras abaixo estão escritas só com as vogais (a, e, i, o, ã, ẽ, ĩ, õ). Circule a palavra certa e escreva a palavra inteira na linha."
-      : "Olhe a imagem. As palavras abaixo estão escritas só com as consoantes. Circule a palavra certa e escreva a palavra inteira na linha.";
+      ? Professor.t("vogais.ficha.vogais", "Olhe a imagem. As palavras abaixo estão escritas só com as vogais (a, e, i, o, ã, ẽ, ĩ, õ). Circule a palavra certa e escreva a palavra inteira na linha.")
+      : Professor.t("vogais.ficha.consoantes", "Olhe a imagem. As palavras abaixo estão escritas só com as consoantes. Circule a palavra certa e escreva a palavra inteira na linha.");
+    const letras = (MODO === "vogais" ? VOGAIS : CONSOANTES).join(" ");
     const creditos = lista.filter(x => x.item.credito).map(x => `${x.item.pt}: ${x.item.credito}`).join(" · ");
     const folha = gab => `<section class="folha">
-        <h1>${titulo} · ${TEMAS[tema].titulo}${gab ? " — Gabarito" : ""}</h1><div class="faixa"></div>
-        ${gab ? "" : `<div class="campos"><span>Nome:</span><span>Escola:</span><span>Data:</span></div>`}
-        <p class="instr">${instr}</p>
+        <h1>${gab ? `${titulo} · ${TEMAS[tema].titulo} — Gabarito` : `<span lang="unk">${letras}</span> · ${ICONE_TEMA[tema] || ""}`}</h1><div class="faixa"></div>
+        ${gab ? "" : `<div class="campos"><span>✎</span><span>🏫</span><span>📅</span></div>`}
+        <p class="instr">${gab ? instr.replace(/<span class="so-crianca[^>]*>[^<]*<\/span>/, "").replace("so-professor instrucao-pt", "instrucao-pt") : instr}</p>
         <div class="grade">${lista.map((x, i) => `<div class="item">
             <img src="${x.item.img}" alt="">
             <div><div class="n">${i + 1}.</div><ol>${x.opcoes.map(o =>
               `<li class="${gab && o === x.item ? "certa" : ""}">${mascara(o.palavra).split("").join(" ")}</li>`).join("")}</ol>
               <div class="n" style="margin-top:3mm">${gab ? `<b lang="unk" style="font-size:13pt;color:#A83220">${x.item.palavra}</b> — ${x.item.pt}` : "_______________________"}</div></div>
           </div>`).join("")}</div>
-        ${creditos ? `<p class="creditos">Fotos: ${creditos}.</p>` : `<p class="creditos">${TEMAS[tema].titulo === "Animais" ? "Fotos da Fauna da Plataforma Enawenê-Nawê (créditos em revisão)." : "Desenhos provisórios."} Plataforma Enawenê-Nawê.</p>`}
+        ${!gab ? "" : creditos ? `<p class="creditos">Fotos: ${creditos}.</p>` : `<p class="creditos">${TEMAS[tema].titulo === "Animais" ? "Fotos da Fauna da Plataforma Enawenê-Nawê (créditos em revisão)." : "Desenhos provisórios."} Plataforma Enawenê-Nawê.</p>`}
       </section>`;
     $("#ficha").innerHTML = folha(false) + folha(true);
   }
