@@ -1,6 +1,32 @@
 chave	pagina	portugues	enawene_nawe
+menu56.card1	5-6-anos/	Eu sou assim	
+menu56.card2	5-6-anos/	Linhas para cobrir	
+menu56.card3	5-6-anos/	Alfabeto para cobrir e pintar	
+menu56.card4	5-6-anos/	Pinte e escreva	
+alfa56.folha	5-6-anos/alfabeto/	Pinte a letra grande, cubra as letras pontilhadas, pinte o desenho e copie a palavra na linha.	
+alfa56.instrucao	5-6-anos/alfabeto/	Escolha uma letra. Cubra a letra com o dedo, veja a palavra e procure a letra dentro dela.	
+alfa56.pequena	5-6-anos/alfabeto/	Agora cubra a letra pequena.	
+alfa56.titulo	5-6-anos/alfabeto/	Alfabeto para cobrir e pintar	
+colorir.complete	5-6-anos/colorir/	Complete o nome em Enawenê-Nawê.	
+colorir.folha	5-6-anos/colorir/	Pinte o desenho e complete o nome em Enawenê-Nawê. A primeira letra já está escrita.	
+colorir.instrucao	5-6-anos/colorir/	Escolha um desenho, escolha uma cor e toque no desenho para pintar. Depois complete o nome em Enawenê-Nawê.	
+colorir.titulo	5-6-anos/colorir/	Pinte e escreva	
+eusou.desenhe	5-6-anos/eu-sou/	Desenhe você mesmo.	
+eusou.escola	5-6-anos/eu-sou/	Minha escola	
+eusou.instrucao	5-6-anos/eu-sou/	Escreva quem você é e desenhe você mesmo.	
+eusou.mae	5-6-anos/eu-sou/	Nome da mãe	
+eusou.nasc	5-6-anos/eu-sou/	Data de nascimento	
+eusou.nome	5-6-anos/eu-sou/	Meu nome	
+eusou.pai	5-6-anos/eu-sou/	Nome do pai	
+eusou.prof	5-6-anos/eu-sou/	Minha professora ou meu professor	
+eusou.titulo	5-6-anos/eu-sou/	Eu sou assim	
+linhas.folha	5-6-anos/linhas/	Cubra o pontilhado com o lápis. Na linha de baixo, continue sozinho a partir do começo.	
+linhas.instrucao	5-6-anos/linhas/	Cubra o pontilhado com o dedo, do começo (●) até o fim. No papel, cubra com o lápis e depois continue sozinho na linha de baixo.	
+linhas.titulo	5-6-anos/linhas/	Linhas para cobrir	
 menu78.card1	7-8-anos/	Alfabeto Enawenê-Nawê	
 menu78.card10	7-8-anos/	Caça-palavras	
+menu78.card11	7-8-anos/	Caderno de exercícios	
+menu78.card12	7-8-anos/	Caderno de palavras	
 menu78.card2	7-8-anos/	Vogais e consoantes	
 menu78.card3	7-8-anos/	Ligue imagem e palavra	
 menu78.card4	7-8-anos/	Ler, interpretar, copiar e desenhar	
@@ -12,6 +38,39 @@ menu78.card9	7-8-anos/	Palavras cruzadas
 alfabeto.titulo	7-8-anos/alfabeto/	Alfabeto Enawenê-Nawê	
 caca.instrucao	7-8-anos/caca-palavras/	Encontre as palavras na grade. Toque na primeira e na última letra da palavra.	
 caca.titulo	7-8-anos/caca-palavras/	Caça-palavras em Enawenê-Nawê	
+caderno.aba.circule	7-8-anos/caderno/	Circule o desenho	
+caderno.aba.complete	7-8-anos/caderno/	Complete as letras	
+caderno.aba.conte	7-8-anos/caderno/	Conte as letras	
+caderno.aba.desenhe	7-8-anos/caderno/	Para desenhar	
+caderno.aba.ditado	7-8-anos/caderno/	Ditado	
+caderno.aba.enumere	7-8-anos/caderno/	Enumere	
+caderno.aba.escreva	7-8-anos/caderno/	Escreva o nome	
+caderno.aba.ligue	7-8-anos/caderno/	Ligue	
+caderno.aba.marque	7-8-anos/caderno/	Marque a correta	
+caderno.col.consoantes	7-8-anos/caderno/	Consoantes	
+caderno.col.primeira	7-8-anos/caderno/	Primeira letra	
+caderno.col.todas	7-8-anos/caderno/	Todas as letras	
+caderno.col.ultima	7-8-anos/caderno/	Última letra	
+caderno.col.vogais	7-8-anos/caderno/	Vogais	
+caderno.instr.circule	7-8-anos/caderno/	Leia a palavra em Enawenê-Nawê e toque no desenho certo.	
+caderno.instr.complete	7-8-anos/caderno/	Escreva as vogais que faltam: a e i o.	
+caderno.instr.conte	7-8-anos/caderno/	Para cada palavra, escreva a primeira letra, a última letra e conte as vogais, as consoantes e todas as letras.	
+caderno.instr.desenhe	7-8-anos/caderno/	Leia a palavra em Enawenê-Nawê e desenhe no quadro.	
+caderno.instr.ditado	7-8-anos/caderno/	A professora ou o professor diz a palavra em Enawenê-Nawê. Escreva a palavra.	
+caderno.instr.enumere	7-8-anos/caderno/	Escreva no quadrinho de cada desenho o número da palavra em Enawenê-Nawê.	
+caderno.instr.escreva	7-8-anos/caderno/	Olhe o desenho e escreva o nome em Enawenê-Nawê. As palavras estão no quadro.	
+caderno.instr.ligue	7-8-anos/caderno/	Toque numa palavra em Enawenê-Nawê e depois no desenho dela.	
+caderno.instr.marque	7-8-anos/caderno/	Olhe o desenho e toque no nome certo em Enawenê-Nawê.	
+caderno.titulo	7-8-anos/caderno/	Caderno de exercícios	
+caderno.titulo.circule	7-8-anos/caderno/	Circule o desenho	
+caderno.titulo.complete	7-8-anos/caderno/	Complete com as vogais	
+caderno.titulo.conte	7-8-anos/caderno/	Conte as letras	
+caderno.titulo.desenhe	7-8-anos/caderno/	Para desenhar	
+caderno.titulo.ditado	7-8-anos/caderno/	Ditado	
+caderno.titulo.enumere	7-8-anos/caderno/	Enumere	
+caderno.titulo.escreva	7-8-anos/caderno/	Escreva o nome em Enawenê-Nawê	
+caderno.titulo.ligue	7-8-anos/caderno/	Ligue a palavra ao desenho	
+caderno.titulo.marque	7-8-anos/caderno/	Marque a palavra certa	
 cores.instrucao	7-8-anos/cores/	Observe a cor e escolha a palavra correspondente em Enawenê-Nawê.	
 cores.pergunta	7-8-anos/cores/	Qual é o nome desta cor em Enawenê-Nawê?	
 cores.titulo	7-8-anos/cores/	Cores em Enawenê-Nawê	
@@ -21,6 +80,7 @@ ligue.instrucao	7-8-anos/ligue/	Toque em uma imagem e depois na palavra Enawenê
 ligue.titulo	7-8-anos/ligue/	Ligue imagem e palavra	
 cruzadas.instrucao	7-8-anos/palavras-cruzadas/	Olhe cada figura e escreva o nome dela em Enawenê-Nawê na grade.	
 cruzadas.titulo	7-8-anos/palavras-cruzadas/	Palavras cruzadas em Enawenê-Nawê	
+palavras.titulo	7-8-anos/palavras/	Caderno de palavras	
 corpo.complete	7-8-anos/partes-do-corpo/	Complete as dez partes	
 corpo.instrucao	7-8-anos/partes-do-corpo/	Observe o desenho e escreva, nos campos numerados, o nome em Enawenê-Nawê de cada parte do corpo. As palavras são as do Dicionário desta plataforma. Clique em Mostrar resultado para revelar as respostas.	
 corpo.titulo	7-8-anos/partes-do-corpo/	Partes do corpo em Enawenê-Nawê	

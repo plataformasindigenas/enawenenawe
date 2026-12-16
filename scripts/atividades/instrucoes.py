@@ -59,10 +59,12 @@ def procura():
                     break
             poe(k, texto(s[i:j]), pagina)
         # Professor.t("chave", "pt"), T("chave", "pt") e ["chave", "pt"] no JavaScript
-        for m in re.finditer(r'(?:\bt|\bT|\bno)\(\s*"(' + CHAVE + r')"\s*,\s*"((?:[^"\\]|\\.)+)"', s):
-            poe(m.group(1), json.loads('"' + m.group(2) + '"'), pagina)
-        for m in re.finditer(r'\[\s*"(' + CHAVE + r')"\s*,\s*"((?:[^"\\]|\\.)+)"', s):
-            poe(m.group(1), json.loads('"' + m.group(2) + '"'), pagina)
+        for q in ('"', "'"):  # aspas duplas ou simples
+            txt = r'((?:[^' + q + r'\\]|\\.)+)'
+            for m in re.finditer(r'(?:\bt|\bT|\bno)\(\s*' + q + '(' + CHAVE + ')' + q + r'\s*,\s*' + q + txt + q, s):
+                poe(m.group(1), json.loads('"' + m.group(2).replace("\\'", "'").replace('"', '\\"') + '"'), pagina)
+            for m in re.finditer(r'\[\s*' + q + '(' + CHAVE + ')' + q + r'\s*,\s*' + q + txt + q, s):
+                poe(m.group(1), json.loads('"' + m.group(2).replace("\\'", "'").replace('"', '\\"') + '"'), pagina)
     return achadas
 
 
