@@ -2,12 +2,116 @@
 // professores Enawenê-Nawê em data/atividades-instrucoes.tsv. Gerado por scripts/atividades/instrucoes.py:
 // edite o TSV, não este arquivo.
 window.INSTRUCOES = {
+ "menu56.card1": {
+  "pt": "Eu sou assim",
+  "unk": ""
+ },
+ "menu56.card2": {
+  "pt": "Linhas para cobrir",
+  "unk": ""
+ },
+ "menu56.card3": {
+  "pt": "Alfabeto para cobrir e pintar",
+  "unk": ""
+ },
+ "menu56.card4": {
+  "pt": "Pinte e escreva",
+  "unk": ""
+ },
+ "alfa56.folha": {
+  "pt": "Pinte a letra grande, cubra as letras pontilhadas, pinte o desenho e copie a palavra na linha.",
+  "unk": ""
+ },
+ "alfa56.instrucao": {
+  "pt": "Escolha uma letra. Cubra a letra com o dedo, veja a palavra e procure a letra dentro dela.",
+  "unk": ""
+ },
+ "alfa56.pequena": {
+  "pt": "Agora cubra a letra pequena.",
+  "unk": ""
+ },
+ "alfa56.titulo": {
+  "pt": "Alfabeto para cobrir e pintar",
+  "unk": ""
+ },
+ "colorir.complete": {
+  "pt": "Complete o nome em Enawenê-Nawê.",
+  "unk": ""
+ },
+ "colorir.folha": {
+  "pt": "Pinte o desenho e complete o nome em Enawenê-Nawê. A primeira letra já está escrita.",
+  "unk": ""
+ },
+ "colorir.instrucao": {
+  "pt": "Escolha um desenho, escolha uma cor e toque no desenho para pintar. Depois complete o nome em Enawenê-Nawê.",
+  "unk": ""
+ },
+ "colorir.titulo": {
+  "pt": "Pinte e escreva",
+  "unk": ""
+ },
+ "eusou.desenhe": {
+  "pt": "Desenhe você mesmo.",
+  "unk": ""
+ },
+ "eusou.escola": {
+  "pt": "Minha escola",
+  "unk": ""
+ },
+ "eusou.instrucao": {
+  "pt": "Escreva quem você é e desenhe você mesmo.",
+  "unk": ""
+ },
+ "eusou.mae": {
+  "pt": "Nome da mãe",
+  "unk": ""
+ },
+ "eusou.nasc": {
+  "pt": "Data de nascimento",
+  "unk": ""
+ },
+ "eusou.nome": {
+  "pt": "Meu nome",
+  "unk": ""
+ },
+ "eusou.pai": {
+  "pt": "Nome do pai",
+  "unk": ""
+ },
+ "eusou.prof": {
+  "pt": "Minha professora ou meu professor",
+  "unk": ""
+ },
+ "eusou.titulo": {
+  "pt": "Eu sou assim",
+  "unk": ""
+ },
+ "linhas.folha": {
+  "pt": "Cubra o pontilhado com o lápis. Na linha de baixo, continue sozinho a partir do começo.",
+  "unk": ""
+ },
+ "linhas.instrucao": {
+  "pt": "Cubra o pontilhado com o dedo, do começo (●) até o fim. No papel, cubra com o lápis e depois continue sozinho na linha de baixo.",
+  "unk": ""
+ },
+ "linhas.titulo": {
+  "pt": "Linhas para cobrir",
+  "unk": ""
+ },
  "menu78.card1": {
   "pt": "Alfabeto Enawenê-Nawê",
   "unk": ""
  },
  "menu78.card10": {
   "pt": "Caça-palavras",
+  "unk": ""
+ },
+ "menu78.card11": {
+  "pt": "Caderno de exercícios",
+  "unk": ""
+ },
+ "menu78.card12": {
+  "pt": "Caderno de palavras",
   "unk": ""
  },
  "menu78.card2": {
@@ -54,6 +158,138 @@ window.INSTRUCOES = {
   "pt": "Caça-palavras em Enawenê-Nawê",
   "unk": ""
  },
+ "caderno.aba.circule": {
+  "pt": "Circule o desenho",
+  "unk": ""
+ },
+ "caderno.aba.complete": {
+  "pt": "Complete as letras",
+  "unk": ""
+ },
+ "caderno.aba.conte": {
+  "pt": "Conte as letras",
+  "unk": ""
+ },
+ "caderno.aba.desenhe": {
+  "pt": "Para desenhar",
+  "unk": ""
+ },
+ "caderno.aba.ditado": {
+  "pt": "Ditado",
+  "unk": ""
+ },
+ "caderno.aba.enumere": {
+  "pt": "Enumere",
+  "unk": ""
+ },
+ "caderno.aba.escreva": {
+  "pt": "Escreva o nome",
+  "unk": ""
+ },
+ "caderno.aba.ligue": {
+  "pt": "Ligue",
+  "unk": ""
+ },
+ "caderno.aba.marque": {
+  "pt": "Marque a correta",
+  "unk": ""
+ },
+ "caderno.col.consoantes": {
+  "pt": "Consoantes",
+  "unk": ""
+ },
+ "caderno.col.primeira": {
+  "pt": "Primeira letra",
+  "unk": ""
+ },
+ "caderno.col.todas": {
+  "pt": "Todas as letras",
+  "unk": ""
+ },
+ "caderno.col.ultima": {
+  "pt": "Última letra",
+  "unk": ""
+ },
+ "caderno.col.vogais": {
+  "pt": "Vogais",
+  "unk": ""
+ },
+ "caderno.instr.circule": {
+  "pt": "Leia a palavra em Enawenê-Nawê e toque no desenho certo.",
+  "unk": ""
+ },
+ "caderno.instr.complete": {
+  "pt": "Escreva as vogais que faltam: a e i o.",
+  "unk": ""
+ },
+ "caderno.instr.conte": {
+  "pt": "Para cada palavra, escreva a primeira letra, a última letra e conte as vogais, as consoantes e todas as letras.",
+  "unk": ""
+ },
+ "caderno.instr.desenhe": {
+  "pt": "Leia a palavra em Enawenê-Nawê e desenhe no quadro.",
+  "unk": ""
+ },
+ "caderno.instr.ditado": {
+  "pt": "A professora ou o professor diz a palavra em Enawenê-Nawê. Escreva a palavra.",
+  "unk": ""
+ },
+ "caderno.instr.enumere": {
+  "pt": "Escreva no quadrinho de cada desenho o número da palavra em Enawenê-Nawê.",
+  "unk": ""
+ },
+ "caderno.instr.escreva": {
+  "pt": "Olhe o desenho e escreva o nome em Enawenê-Nawê. As palavras estão no quadro.",
+  "unk": ""
+ },
+ "caderno.instr.ligue": {
+  "pt": "Toque numa palavra em Enawenê-Nawê e depois no desenho dela.",
+  "unk": ""
+ },
+ "caderno.instr.marque": {
+  "pt": "Olhe o desenho e toque no nome certo em Enawenê-Nawê.",
+  "unk": ""
+ },
+ "caderno.titulo": {
+  "pt": "Caderno de exercícios",
+  "unk": ""
+ },
+ "caderno.titulo.circule": {
+  "pt": "Circule o desenho",
+  "unk": ""
+ },
+ "caderno.titulo.complete": {
+  "pt": "Complete com as vogais",
+  "unk": ""
+ },
+ "caderno.titulo.conte": {
+  "pt": "Conte as letras",
+  "unk": ""
+ },
+ "caderno.titulo.desenhe": {
+  "pt": "Para desenhar",
+  "unk": ""
+ },
+ "caderno.titulo.ditado": {
+  "pt": "Ditado",
+  "unk": ""
+ },
+ "caderno.titulo.enumere": {
+  "pt": "Enumere",
+  "unk": ""
+ },
+ "caderno.titulo.escreva": {
+  "pt": "Escreva o nome em Enawenê-Nawê",
+  "unk": ""
+ },
+ "caderno.titulo.ligue": {
+  "pt": "Ligue a palavra ao desenho",
+  "unk": ""
+ },
+ "caderno.titulo.marque": {
+  "pt": "Marque a palavra certa",
+  "unk": ""
+ },
  "cores.instrucao": {
   "pt": "Observe a cor e escolha a palavra correspondente em Enawenê-Nawê.",
   "unk": ""
@@ -88,6 +324,10 @@ window.INSTRUCOES = {
  },
  "cruzadas.titulo": {
   "pt": "Palavras cruzadas em Enawenê-Nawê",
+  "unk": ""
+ },
+ "palavras.titulo": {
+  "pt": "Caderno de palavras",
   "unk": ""
  },
  "corpo.complete": {

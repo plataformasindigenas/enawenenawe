@@ -462,3 +462,61 @@ escreve("9-10-anos/comum/palavras.js",
         "window.FIGURAS = " + js(figs) + ";\n\n"
         "window.LUGARES = " + js([list(x) for x in LUGARES]) + ";")
 print("ok 9-10")
+
+# ---------- caderno de atividades (5-6 anos e 7-8 anos) ----------
+# Formato das atividades igual ao da Plataforma Boe Eno Moto (que veio do caderno de palavras Terena);
+# palavras, letras e desenhos só desta plataforma. Os desenhos de contorno para pintar saem dos desenhos
+# e aquarelas de atividades/img com scripts/atividades/gerar_contornos.py.
+GRUPO_FIG = {"tolikase": "animais", "kaxolo": "animais", "eyakali": "animais", "atikioli": "animais",
+             "kolito": "plantas", "atahona": "plantas", "atahiwe": "plantas", "atakate": "plantas",
+             "kame": "natureza", "kayi": "natureza", "dolise": "natureza", "takwana": "natureza", "eyowero": "natureza",
+             "one": "natureza", "saili": "natureza"}
+CAD_DES = []
+for p, pt in list(NOMES_FIG.items()):
+    CAD_DES.append({"palavra": dic(p), "pt": pt, "grupo": GRUPO_FIG.get(p, "objetos"), "cor": f"img/{arquivo(p)}",
+                    "contorno": f"caderno/contornos/{p}.png"})
+_por = {x["palavra"]: x for x in CAD_DES}
+# letra -> palavra; sem desenho, a criança desenha no quadro (ñ e r: nenhuma palavra do Dicionário começa com elas)
+CAD_ALFA = [("a", "atahona"), ("d", "dolise"), ("e", "eyakali"), ("h", "atahiwe"), ("i", "ixine"), ("k", "kaxolo"),
+            ("l", "lolate"), ("m", "mahesiti"), ("n", "netaiti"), ("ñ", "maña"), ("o", "okoli"), ("r", "torilori"),
+            ("s", "saili"), ("t", "tolikase"), ("w", "takwana"), ("x", "xixa"), ("y", "eyowero")]
+SEM_DESENHO = {"ixine": "onça", "maña": "jaó", "torilori": "abelha"}
+cad_alfa = []
+for l, p in CAD_ALFA:
+    assert l in p, (l, p)
+    if p == "maña":
+        fauna(72, p)  # só na Fauna
+    else:
+        dic(p)
+    x = _por.get(p)
+    cad_alfa.append({"letra": l, "palavra": p, "pt": x["pt"] if x else SEM_DESENHO[p], "contorno": x["contorno"] if x else ""})
+assert [l for l, _ in CAD_ALFA] == ALFABETO
+_ja = set()
+def _grupo(nome, pares):
+    ps = []
+    for p, pt in pares:
+        if p in _ja:
+            continue
+        _ja.add(p)
+        ps.append({"palavra": dic(p), "pt": pt})
+    return {"grupo": nome, "palavras": ps}
+CAD_GLOS = [
+    _grupo("Animais", [(p, NOMES_FIG[p]) for p in ("tolikase", "kaxolo", "eyakali")] + [("ixine", "onça")] +
+           [(p, pt) for _, p, pt in ANIMAIS]),
+    _grupo("Natureza", BANCO["Natureza"] + [("eyowero", "nuvem"), ("saili", "pedra")]),
+    _grupo("Plantas", BANCO["Plantas"]),
+    _grupo("Coisas", [(p, NOMES_FIG[p]) for p in NOMES_FIG if GRUPO_FIG.get(p, "objetos") == "objetos"] + BANCO["Coisas"]),
+    _grupo("Pessoas", BANCO["Pessoas"] + [("daraitalo", "professora"), ("daraitali", "professor")]),
+    _grupo("Fazer", BANCO["Ações"]),
+    _grupo("Quando", BANCO["Quando"]),
+    _grupo("Cores", [(p, pt) for p, pt, _ in CORES]),
+    _grupo("Corpo", [(p, pt) for pt, p in CORPO]),
+    _grupo("Para dizer", BANCO["Para dizer"]),
+]
+escreve("caderno/caderno-dados.js",
+        "// Caderno de atividades Enawenê-Nawê: palavras com desenho, alfabeto para cobrir e caderno de palavras.\n"
+        "// Palavras do Dicionário (ñ: maña, da Fauna). O português (pt) aparece só no modo professor.\n"
+        "// Caminhos a partir de static/atividades/.",
+        "".join(f"window.{n} = {js(v)};\n" for n, v in (("CADERNO_DESENHOS", CAD_DES), ("CADERNO_ALFABETO", cad_alfa),
+                                                         ("CADERNO_GLOSSARIO", CAD_GLOS))))
+print("caderno:", len(CAD_DES), "desenhos,", sum(len(g["palavras"]) for g in CAD_GLOS), "palavras")
